@@ -23,17 +23,127 @@
         "table": 2,
         "image": 0
       }
+    },
+    {
+      "file_name": "09PAYMENT290526C6588B796E664822A2BD0DEB6452CAD41.pdf",
+      "doc_id": "ac62ed828a03f16921bef92ce24917220331b3d4",
+      "status": "duplicate",
+      "duplicate_of": "09PAYMENT290526C6588B796E664822A2BD0DEB6452CAD4.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "155MD (1).pdf",
+      "doc_id": "e75ed0292b48c9b2a979eb85738d14ae0558348c",
+      "status": "processed",
+      "pages": 34,
+      "elements": 912,
+      "counts": {
+        "text": 907,
+        "table": 3,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "155MD.pdf",
+      "doc_id": "e75ed0292b48c9b2a979eb85738d14ae0558348c",
+      "status": "duplicate",
+      "duplicate_of": "155MD (1).pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "1611.06439v1.pdf",
+      "doc_id": "2cae9095b74e7b2a80b2b9528a974fe99c7eab54",
+      "status": "processed",
+      "pages": 26,
+      "elements": 143,
+      "counts": {
+        "text": 137,
+        "table": 4,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "1794439946_7940426__867..pptx",
+      "doc_id": "ecd37960bbf03948b0f0612474d4e5f34b787a17",
+      "status": "processed",
+      "pages": 47,
+      "elements": 51,
+      "counts": {
+        "text": 47,
+        "table": 3,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "1912.02629v1.pdf",
+      "doc_id": "c0c51c838b10709d79925bde9e3db75bd2867456",
+      "status": "processed",
+      "pages": 27,
+      "elements": 354,
+      "counts": {
+        "text": 354,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "2007.14622v1.pdf",
+      "doc_id": "0ba6d372d76e9aab9c33ffacb4d8579b88e88549",
+      "status": "processed",
+      "pages": 10,
+      "elements": 48,
+      "counts": {
+        "text": 46,
+        "table": 1,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "2010.06479v1.pdf",
+      "doc_id": "d57459291549e79864b3d0399587458c27b3cb4b",
+      "status": "processed",
+      "pages": 31,
+      "elements": 404,
+      "counts": {
+        "text": 397,
+        "table": 2,
+        "image": 5
+      }
+    },
+    {
+      "file_name": "2011.14024v1.pdf",
+      "doc_id": "852141f65c77e3eeca1d30a75ca93e6132f75d98",
+      "status": "processed",
+      "pages": 32,
+      "elements": 213,
+      "counts": {
+        "text": 199,
+        "table": 9,
+        "image": 5
+      }
     }
   ],
   "totals": {
-    "documents": 2,
-    "processed": 2,
-    "duplicates": 0,
-    "elements": 747,
+    "documents": 11,
+    "processed": 9,
+    "duplicates": 2,
+    "elements": 2872,
     "counts": {
-      "text": 740,
-      "table": 5,
-      "image": 2
+      "text": 2827,
+      "table": 27,
+      "image": 18
     }
   }
 }

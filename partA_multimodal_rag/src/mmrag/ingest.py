@@ -14,7 +14,8 @@ from PIL import Image
 from pptx import Presentation
 
 
-VISION_MODEL = "qwen3.5:9b"
+# VISION_MODEL = "qwen3.5:9b"
+VISION_MODEL = "qwen2.5vl:3b"
 IMAGE_MIN_SIZE = 120
 SUPPORTED_FILES = {".pdf", ".pptx", ".ppt"}
 DATE_PATTERN = re.compile(
@@ -66,6 +67,13 @@ def markdown_table(rows):
     lines.extend("| " + " | ".join(row) + " |" for row in cleaned[1:])
     return "\n".join(lines)
 
+def shrink_image(image_bytes, max_size=800):
+    with Image.open(io.BytesIO(image_bytes)) as image:
+        image = image.convert("RGB")
+        image.thumbnail((max_size, max_size))
+        output = io.BytesIO()
+        image.save(output, format="PNG")
+        return output.getvalue()
 
 def ollama_image_prompt(image_bytes, prompt):
     request_data = {
@@ -74,7 +82,7 @@ def ollama_image_prompt(image_bytes, prompt):
             {
                 "role": "user",
                 "content": prompt,
-                "images": [base64.b64encode(image_bytes).decode("ascii")],
+                "images": [base64.b64encode(shrink_image(image_bytes)).decode("ascii")],
             }
         ],
         "think": False,
@@ -352,6 +360,42 @@ def load_caption_cache(cache_path):
     return cache
 
 
+def load_records(record_path):
+    if not record_path.exists():
+        return []
+    with open(record_path, "r", encoding="utf-8") as file:
+        data = json.load(file)
+    documents = data.get("documents", [])
+    if not isinstance(documents, list):
+        raise ValueError(f"Record must contain a documents list: {record_path}")
+    return documents
+
+
+def read_elements(elements_path):
+    elements = []
+    if not elements_path.exists():
+        return elements
+    with open(elements_path, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line:
+                elements.append(json.loads(line))
+    return elements
+
+
+def summarize(records, element_count):
+    return {
+        "documents": len(records),
+        "processed": sum(record["status"] == "processed" for record in records),
+        "duplicates": sum(record["status"] == "duplicate" for record in records),
+        "elements": element_count,
+        "counts": {
+            modality: sum(record["counts"][modality] for record in records)
+            for modality in ("text", "table", "image")
+        },
+    }
+
+
 def save_json(path, value):
     with open(path, "w", encoding="utf-8") as file:
         json.dump(value, file, ensure_ascii=False, indent=2)
@@ -366,6 +410,11 @@ def main():
     parser.add_argument("--no-vision", action="store_true", help="Do not call Ollama for image captions or OCR")
     parser.add_argument("--limit", type=int, help="Process at most this many files")
     parser.add_argument("--max-pages", type=int, help="Process at most this many pages or slides per file")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Continue from the existing record, skipping files already processed",
+    )
     args = parser.parse_args()
 
     corpus = Path(args.corpus)
@@ -393,69 +442,82 @@ def main():
     all_elements = []
     seen_files = {}
     seen_images = set()
-    for path in files:
-        print(f"Processing {path.name}...", flush=True)
-        file_hash = sha1_file(path)
-        if file_hash in seen_files:
+    done_names = set()
+    if args.resume:
+        records = load_records(record_path)
+        all_elements = read_elements(elements_path)
+        done_names = {record["file_name"] for record in records}
+        for record in records:
+            seen_files[record["doc_id"]] = record["file_name"]
+        print(
+            f"Resuming from {record_path}: {len(records)} documents and "
+            f"{len(all_elements)} elements already done",
+            flush=True,
+        )
+
+    with open(elements_path, "a" if args.resume else "w", encoding="utf-8") as elements_file:
+        for path in files:
+            if path.name in done_names:
+                print(f"Skipping {path.name} (already processed)", flush=True)
+                continue
+            print(f"Processing {path.name}...", flush=True)
+            file_hash = sha1_file(path)
+            if file_hash in seen_files:
+                records.append({
+                    "file_name": path.name,
+                    "doc_id": file_hash,
+                    "status": "duplicate",
+                    "duplicate_of": seen_files[file_hash],
+                    "pages": 0,
+                    "elements": 0,
+                    "counts": {"text": 0, "table": 0, "image": 0},
+                })
+                print(f"  Skipped byte-identical duplicate of {seen_files[file_hash]}", flush=True)
+                save_json(record_path, {
+                    "documents": records,
+                    "totals": summarize(records, len(all_elements)),
+                })
+                continue
+            seen_files[file_hash] = path.name
+            doc_info = {
+                "doc_id": file_hash,
+                "file_name": path.name,
+                "doc_type": path.suffix.lower().lstrip("."),
+            }
+
+            if path.suffix.lower() == ".pdf":
+                elements, counts, pages = process_pdf(
+                    path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
+                )
+            else:
+                with tempfile.TemporaryDirectory() as temp_dir:
+                    pptx_path = convert_ppt(path, temp_dir) if path.suffix.lower() == ".ppt" else path
+                    elements, counts, pages = process_pptx(
+                        pptx_path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
+                    )
+
+            for element in elements:
+                elements_file.write(json.dumps(element, ensure_ascii=False) + "\n")
+            elements_file.flush()
+            all_elements.extend(elements)
             records.append({
                 "file_name": path.name,
                 "doc_id": file_hash,
-                "status": "duplicate",
-                "duplicate_of": seen_files[file_hash],
-                "pages": 0,
-                "elements": 0,
-                "counts": {"text": 0, "table": 0, "image": 0},
+                "status": "processed",
+                "pages": pages,
+                "elements": len(elements),
+                "counts": counts,
             })
-            print(f"  Skipped byte-identical duplicate of {seen_files[file_hash]}", flush=True)
-            continue
-        seen_files[file_hash] = path.name
-        doc_info = {
-            "doc_id": file_hash,
-            "file_name": path.name,
-            "doc_type": path.suffix.lower().lstrip("."),
-        }
+            if not args.no_vision:
+                save_json(cache_path, caption_cache)
+            save_json(record_path, {
+                "documents": records,
+                "totals": summarize(records, len(all_elements)),
+            })
+            print(f"  {pages} pages/slides, {len(elements)} elements", flush=True)
 
-        if path.suffix.lower() == ".pdf":
-            elements, counts, pages = process_pdf(
-                path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
-            )
-        else:
-            with tempfile.TemporaryDirectory() as temp_dir:
-                pptx_path = convert_ppt(path, temp_dir) if path.suffix.lower() == ".ppt" else path
-                elements, counts, pages = process_pptx(
-                    pptx_path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
-                )
-
-        all_elements.extend(elements)
-        records.append({
-            "file_name": path.name,
-            "doc_id": file_hash,
-            "status": "processed",
-            "pages": pages,
-            "elements": len(elements),
-            "counts": counts,
-        })
-        if not args.no_vision:
-            save_json(cache_path, caption_cache)
-        print(f"  {pages} pages/slides, {len(elements)} elements", flush=True)
-
-    with open(elements_path, "w", encoding="utf-8") as file:
-        for element in all_elements:
-            file.write(json.dumps(element, ensure_ascii=False) + "\n")
-    save_json(record_path, {
-        "documents": records,
-        "totals": {
-            "documents": len(records),
-            "processed": sum(record["status"] == "processed" for record in records),
-            "duplicates": sum(record["status"] == "duplicate" for record in records),
-            "elements": len(all_elements),
-            "counts": {
-                modality: sum(record["counts"][modality] for record in records)
-                for modality in ("text", "table", "image")
-            },
-        },
-    })
-    totals = json.loads(record_path.read_text(encoding="utf-8"))["totals"]
+    totals = summarize(records, len(all_elements))
+    save_json(record_path, {"documents": records, "totals": totals})
     print(
         f"Totals: {totals['processed']} documents, {totals['elements']} elements "
         f"(text={totals['counts']['text']}, table={totals['counts']['table']}, "
