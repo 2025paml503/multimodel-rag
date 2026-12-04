@@ -133,18 +133,1148 @@
         "table": 9,
         "image": 5
       }
+    },
+    {
+      "file_name": "31277_639237639427719021_53608.pptx",
+      "doc_id": "81d73b06f2e7592069e0a17d488178c070ab47b5",
+      "status": "processed",
+      "pages": 17,
+      "elements": 55,
+      "counts": {
+        "text": 17,
+        "table": 2,
+        "image": 36
+      }
+    },
+    {
+      "file_name": "3ds-overview-tpac2017.pptx",
+      "doc_id": "ad885c28bdabc440bf8d5bba1ff27ed7d531c0c8",
+      "status": "processed",
+      "pages": 17,
+      "elements": 35,
+      "counts": {
+        "text": 17,
+        "table": 0,
+        "image": 18
+      }
+    },
+    {
+      "file_name": "477MD27112026_AN1.pdf",
+      "doc_id": "46d18c8094e50d685c1f44c7fdb4457893241317",
+      "status": "processed",
+      "pages": 1,
+      "elements": 9,
+      "counts": {
+        "text": 7,
+        "table": 2,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "477MD27112026_AN11.pdf",
+      "doc_id": "46d18c8094e50d685c1f44c7fdb4457893241317",
+      "status": "duplicate",
+      "duplicate_of": "477MD27112026_AN1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "477MD27112026EF6EF971FB54489288F4B731B409D9CE.pdf",
+      "doc_id": "3c358986b1dd95c0468aa5507066a88e875293dd",
+      "status": "processed",
+      "pages": 17,
+      "elements": 377,
+      "counts": {
+        "text": 369,
+        "table": 7,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "477MD27112026EF6EF971FB54489288F4B731B409D9CE1.pdf",
+      "doc_id": "3c358986b1dd95c0468aa5507066a88e875293dd",
+      "status": "duplicate",
+      "duplicate_of": "477MD27112026EF6EF971FB54489288F4B731B409D9CE.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "680251_1_seminar-presentation.pptx",
+      "doc_id": "33e055f2fd1483c0b44d6af4c78d437a655e224c",
+      "status": "processed",
+      "pages": 16,
+      "elements": 26,
+      "counts": {
+        "text": 16,
+        "table": 0,
+        "image": 10
+      }
+    },
+    {
+      "file_name": "92MDCREDITDEBITCARDC423AFFB5E7945149C95CDD2F71E9158.pdf",
+      "doc_id": "99215bcbdd31bedb05dd844fc55864bbf9b9d7c8",
+      "status": "processed",
+      "pages": 35,
+      "elements": 1024,
+      "counts": {
+        "text": 1017,
+        "table": 6,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "92MDCREDITDEBITCARDC423AFFB5E7945149C95CDD2F71E91581.pdf",
+      "doc_id": "99215bcbdd31bedb05dd844fc55864bbf9b9d7c8",
+      "status": "duplicate",
+      "duplicate_of": "92MDCREDITDEBITCARDC423AFFB5E7945149C95CDD2F71E9158.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "A-Snapshot.pdf",
+      "doc_id": "09d44d5557932f90ed7f6acb8ee2b062b0295afe",
+      "status": "processed",
+      "pages": 106,
+      "elements": 1165,
+      "counts": {
+        "text": 1101,
+        "table": 12,
+        "image": 52
+      }
+    },
+    {
+      "file_name": "A-Snapshotq.pdf",
+      "doc_id": "09d44d5557932f90ed7f6acb8ee2b062b0295afe",
+      "status": "duplicate",
+      "duplicate_of": "A-Snapshot.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "arxiv_1611_06439_card_fraud_techniques_survey.pdf",
+      "doc_id": "2cae9095b74e7b2a80b2b9528a974fe99c7eab54",
+      "status": "duplicate",
+      "duplicate_of": "1611.06439v1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "arxiv_1912_02629_card_fraud_authentication_survey.pdf",
+      "doc_id": "c0c51c838b10709d79925bde9e3db75bd2867456",
+      "status": "duplicate",
+      "duplicate_of": "1912.02629v1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "arxiv_2007_14622_card_fraud_ai_methods.pdf",
+      "doc_id": "0ba6d372d76e9aab9c33ffacb4d8579b88e88549",
+      "status": "duplicate",
+      "duplicate_of": "2007.14622v1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "arxiv_2010_06479_credit_card_fraud_ml_survey.pdf",
+      "doc_id": "d57459291549e79864b3d0399587458c27b3cb4b",
+      "status": "duplicate",
+      "duplicate_of": "2010.06479v1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "arxiv_2011_14024_online_card_fraud_survey.pdf",
+      "doc_id": "852141f65c77e3eeca1d30a75ca93e6132f75d98",
+      "status": "duplicate",
+      "duplicate_of": "2011.14024v1.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "BUA 406 Week 2 Globalization.pptx",
+      "doc_id": "6ff29d8d8ff751c3336e5f440e630af771399050",
+      "status": "processed",
+      "pages": 18,
+      "elements": 19,
+      "counts": {
+        "text": 18,
+        "table": 1,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "CIRCULAR677EC931A7A65E4D99AA957D8E85BC0A2A.pdf",
+      "doc_id": "271a88ad2840de2fbc0ea129d96a710197868fbb",
+      "status": "processed",
+      "pages": 5,
+      "elements": 68,
+      "counts": {
+        "text": 65,
+        "table": 2,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "CIRCULAR677EC931A7A65E4D99AA957D8E85BC0A2A1.pdf",
+      "doc_id": "271a88ad2840de2fbc0ea129d96a710197868fbb",
+      "status": "duplicate",
+      "duplicate_of": "CIRCULAR677EC931A7A65E4D99AA957D8E85BC0A2A.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "CIRCULARAMENDMENTTOMDA5CCCE00D45C4B6E8990BCEEE5810A87.pdf",
+      "doc_id": "c45cefcc3b2992d345faa9c435e4af6b6a069a19",
+      "status": "processed",
+      "pages": 11,
+      "elements": 83,
+      "counts": {
+        "text": 72,
+        "table": 10,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "Cognizant-Merchant-Acquirers-how-to-achieve-long-lasting-success.pdf",
+      "doc_id": "a624d18b93944b0f543d7b651a2e21b468a528a0",
+      "status": "processed",
+      "pages": 25,
+      "elements": 238,
+      "counts": {
+        "text": 215,
+        "table": 0,
+        "image": 23
+      }
+    },
+    {
+      "file_name": "discussion-note-reducing-risk-wholesale-payments-fraud-related-endpoint-security-consultative-document.pdf",
+      "doc_id": "98bb8c987aaa039ec3893c04ca785f288beeb829",
+      "status": "processed",
+      "pages": 14,
+      "elements": 132,
+      "counts": {
+        "text": 131,
+        "table": 1,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "discussion-paper-central-counterparty-default-management-auctions.pdf",
+      "doc_id": "7033fa445203111a342206ffceccd5bdccc60134",
+      "status": "processed",
+      "pages": 30,
+      "elements": 337,
+      "counts": {
+        "text": 335,
+        "table": 2,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "discussion-paper-client-clearing-access-and-portability.pdf",
+      "doc_id": "2462a4a89e8a8ac7d43f466b9776341bcde3b449",
+      "status": "processed",
+      "pages": 22,
+      "elements": 267,
+      "counts": {
+        "text": 264,
+        "table": 3,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "dpdpiea.pdf",
+      "doc_id": "65e65a8bd424edb32978d85c73749ccead4ef03e",
+      "status": "processed",
+      "pages": 132,
+      "elements": 3048,
+      "counts": {
+        "text": 3035,
+        "table": 11,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "dpdpiear.pdf",
+      "doc_id": "65e65a8bd424edb32978d85c73749ccead4ef03e",
+      "status": "duplicate",
+      "duplicate_of": "dpdpiea.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "DPSSCOFTBA69C3B5B8CC4025AD089456DD857C5F.pdf",
+      "doc_id": "a222ddd50472e67a2754ea3bff72ca99931e4286",
+      "status": "processed",
+      "pages": 3,
+      "elements": 89,
+      "counts": {
+        "text": 88,
+        "table": 0,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "DPSSCOFTBA69C3B5B8CC4025AD089456DD857C5FH.pdf",
+      "doc_id": "a222ddd50472e67a2754ea3bff72ca99931e4286",
+      "status": "duplicate",
+      "duplicate_of": "DPSSCOFTBA69C3B5B8CC4025AD089456DD857C5F.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "eba_ecb_payment_fraud_report_2025.pdf",
+      "doc_id": "63b61c531a0597d863ff95767363505a43b21ae6",
+      "status": "processed",
+      "pages": 49,
+      "elements": 1599,
+      "counts": {
+        "text": 1587,
+        "table": 5,
+        "image": 7
+      }
+    },
+    {
+      "file_name": "ecb_card_fraud_report_2018.pdf",
+      "doc_id": "862c4ab027cbff3355eb05ba5837ac696f04cbfc",
+      "status": "processed",
+      "pages": 29,
+      "elements": 519,
+      "counts": {
+        "text": 513,
+        "table": 5,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "ecb_space_2026_consumer_payment_attitudes.pdf",
+      "doc_id": "d94438c5a83596abf397f5bb3ae84f7a80a395ff",
+      "status": "processed",
+      "pages": 66,
+      "elements": 549,
+      "counts": {
+        "text": 476,
+        "table": 2,
+        "image": 71
+      }
+    },
+    {
+      "file_name": "Ecommerce_Onboarding.pptx",
+      "doc_id": "cf2d6f38b68a8fd889075c04c0b07ef6521f864d",
+      "status": "processed",
+      "pages": 17,
+      "elements": 21,
+      "counts": {
+        "text": 17,
+        "table": 0,
+        "image": 4
+      }
+    },
+    {
+      "file_name": "emvco_tokenisation_quick_reference.pdf",
+      "doc_id": "97b667f4385487be9e3eb5b1668ab1a1a17e3a28",
+      "status": "processed",
+      "pages": 4,
+      "elements": 42,
+      "counts": {
+        "text": 41,
+        "table": 0,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "enhancing-cross-border-payments-building-blocks-global-roadmap.pdf",
+      "doc_id": "91615f567db68d3e5e1dc01487609e965921906f",
+      "status": "processed",
+      "pages": 11,
+      "elements": 127,
+      "counts": {
+        "text": 120,
+        "table": 3,
+        "image": 4
+      }
+    },
+    {
+      "file_name": "EPRS_BRI(2015)549015_EN.pdf",
+      "doc_id": "6a15dd29016220cb29c58a4a0f9cbe869f46d646",
+      "status": "processed",
+      "pages": 10,
+      "elements": 112,
+      "counts": {
+        "text": 110,
+        "table": 0,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "fed_payments_study_2019_pdf_fraser.pdf",
+      "doc_id": "b5a7f9879b8176ee6ca6d78d1f720c9fb82ca3a2",
+      "status": "processed",
+      "pages": 15,
+      "elements": 356,
+      "counts": {
+        "text": 352,
+        "table": 2,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "FINAL PPT 23-24_revised.pptx",
+      "doc_id": "2893610a6d131027d8fbc956b6ef3a1497a798a4",
+      "status": "processed",
+      "pages": 12,
+      "elements": 19,
+      "counts": {
+        "text": 8,
+        "table": 0,
+        "image": 11
+      }
+    },
+    {
+      "file_name": "frbservices_operating_circular_4_fedach.pdf",
+      "doc_id": "b85ac2d7b9db8f2e6aa331dfbcb8e77d84ec0b26",
+      "status": "processed",
+      "pages": 61,
+      "elements": 841,
+      "counts": {
+        "text": 839,
+        "table": 1,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "frbservices_operating_circular_8_fednow.pdf",
+      "doc_id": "6f23d38a42c7b4ccab5bdba366f245a72c7358db",
+      "status": "processed",
+      "pages": 44,
+      "elements": 231,
+      "counts": {
+        "text": 223,
+        "table": 7,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "frbservices_payments_study_2016_summary.pdf",
+      "doc_id": "80578b61e162e394a2796c8aee14f607e0e09614",
+      "status": "processed",
+      "pages": 12,
+      "elements": 189,
+      "counts": {
+        "text": 186,
+        "table": 2,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "ftnea2025004.pdf",
+      "doc_id": "e8e4eb312f28c3b6f65801de082281d158846b56",
+      "status": "processed",
+      "pages": 33,
+      "elements": 635,
+      "counts": {
+        "text": 600,
+        "table": 0,
+        "image": 35
+      }
+    },
+    {
+      "file_name": "ftnea2025004q.pdf",
+      "doc_id": "e8e4eb312f28c3b6f65801de082281d158846b56",
+      "status": "duplicate",
+      "duplicate_of": "ftnea2025004.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "harmonisation-critical-otc-derivatives-data-elements-other-uti-and-upi-technical-guidance.pdf",
+      "doc_id": "219b4d98c9610361ccaf56b54ebfccbd1978b4c3",
+      "status": "processed",
+      "pages": 145,
+      "elements": 636,
+      "counts": {
+        "text": 502,
+        "table": 134,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "i201712401.pptx",
+      "doc_id": "42dd0ec83a84416c34c198b2de8c687eb0090211",
+      "status": "processed",
+      "pages": 10,
+      "elements": 20,
+      "counts": {
+        "text": 10,
+        "table": 0,
+        "image": 10
+      }
+    },
+    {
+      "file_name": "IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ce.pdf",
+      "doc_id": "0caa5c59178d26ef5eb3e8744ed0b6a8e06d40ac",
+      "status": "processed",
+      "pages": 56,
+      "elements": 1303,
+      "counts": {
+        "text": 1298,
+        "table": 2,
+        "image": 3
+      }
+    },
+    {
+      "file_name": "IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ce1.pdf",
+      "doc_id": "0caa5c59178d26ef5eb3e8744ed0b6a8e06d40ac",
+      "status": "duplicate",
+      "duplicate_of": "IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ce.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ceq.pdf",
+      "doc_id": "0caa5c59178d26ef5eb3e8744ed0b6a8e06d40ac",
+      "status": "duplicate",
+      "duplicate_of": "IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ce.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "Merchant_acquiring.pdf",
+      "doc_id": "947b4b2d7d1608ece02a57e42a537297929d419c",
+      "status": "processed",
+      "pages": 3,
+      "elements": 23,
+      "counts": {
+        "text": 21,
+        "table": 0,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "NOTI9562EBD27509944390A9A35D61E50BA9C6.pdf",
+      "doc_id": "46e80bbc2572ca719dd0b1624c37b76b0b0f7519",
+      "status": "processed",
+      "pages": 2,
+      "elements": 53,
+      "counts": {
+        "text": 52,
+        "table": 0,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "NOTI9562EBD27509944390A9A35D61E50BA9C61.pdf",
+      "doc_id": "46e80bbc2572ca719dd0b1624c37b76b0b0f7519",
+      "status": "duplicate",
+      "duplicate_of": "NOTI9562EBD27509944390A9A35D61E50BA9C6.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "P178703114634102b1982b1b6cd958b9cde.pdf",
+      "doc_id": "4adff9cf3e380f4709eebf3c6301104da70792c0",
+      "status": "processed",
+      "pages": 219,
+      "elements": 4881,
+      "counts": {
+        "text": 4755,
+        "table": 123,
+        "image": 3
+      }
+    },
+    {
+      "file_name": "P178703114634102b1982b1b6cd958b9cde1.pdf",
+      "doc_id": "4adff9cf3e380f4709eebf3c6301104da70792c0",
+      "status": "duplicate",
+      "duplicate_of": "P178703114634102b1982b1b6cd958b9cde.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "P1787031cca90801019d011a41f21efe348.pdf",
+      "doc_id": "18006ffb4616b3696653f6d8037a90be2c29cdac",
+      "status": "processed",
+      "pages": 118,
+      "elements": 1129,
+      "counts": {
+        "text": 1042,
+        "table": 8,
+        "image": 79
+      }
+    },
+    {
+      "file_name": "P1787031cca90801019d011a41f21efe348q.pdf",
+      "doc_id": "18006ffb4616b3696653f6d8037a90be2c29cdac",
+      "status": "duplicate",
+      "duplicate_of": "P1787031cca90801019d011a41f21efe348.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "paper-152-faster-digital-payments-global-and-regional-perspectives.pdf",
+      "doc_id": "6243b5147082613f71f144b36375728a5040ccb9",
+      "status": "processed",
+      "pages": 78,
+      "elements": 706,
+      "counts": {
+        "text": 655,
+        "table": 3,
+        "image": 48
+      }
+    },
+    {
+      "file_name": "paper-152-faster-digital-payments-global-and-regional-perspectivesq.pdf",
+      "doc_id": "6243b5147082613f71f144b36375728a5040ccb9",
+      "status": "duplicate",
+      "duplicate_of": "paper-152-faster-digital-payments-global-and-regional-perspectives.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "Payment Card standards.pptx",
+      "doc_id": "af0ee747ab5012fd761e08aa6cc1843688a255c0",
+      "status": "processed",
+      "pages": 34,
+      "elements": 41,
+      "counts": {
+        "text": 34,
+        "table": 0,
+        "image": 7
+      }
+    },
+    {
+      "file_name": "payment-aspects-financial-inclusion-fintech-era.pdf",
+      "doc_id": "eb8c048c8defcb9c1bdbadb9f3d5fd37e813c25b",
+      "status": "processed",
+      "pages": 80,
+      "elements": 823,
+      "counts": {
+        "text": 804,
+        "table": 7,
+        "image": 12
+      }
+    },
+    {
+      "file_name": "payment-aspects-financial-inclusion.pdf",
+      "doc_id": "811ac3b8bcea9e1d04f61fb0c67d2f447c27f3d3",
+      "status": "processed",
+      "pages": 74,
+      "elements": 923,
+      "counts": {
+        "text": 912,
+        "table": 8,
+        "image": 3
+      }
+    },
+    {
+      "file_name": "payments-newsletter-demystifying-the-merchant-acquiring-business.pdf",
+      "doc_id": "9e70d90280a7aa860a5bca6503435e2765de3862",
+      "status": "processed",
+      "pages": 8,
+      "elements": 104,
+      "counts": {
+        "text": 80,
+        "table": 0,
+        "image": 24
+      }
+    },
+    {
+      "file_name": "PAYMENTSYSTEM23102025AFCA907BFE9749C78225BB58B43211FA.pdf",
+      "doc_id": "318f1e7657b00090713cffe60f4de0709fd76d49",
+      "status": "processed",
+      "pages": 57,
+      "elements": 2215,
+      "counts": {
+        "text": 2183,
+        "table": 17,
+        "image": 15
+      }
+    },
+    {
+      "file_name": "PAYMENTSYSTEM23102025AFCA907BFE9749C78225BB58B43211FA4.pdf",
+      "doc_id": "318f1e7657b00090713cffe60f4de0709fd76d49",
+      "status": "duplicate",
+      "duplicate_of": "PAYMENTSYSTEM23102025AFCA907BFE9749C78225BB58B43211FA.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "pci_tokenization_guidelines_2011.pdf",
+      "doc_id": "bc3db95e37c77b16176ebda4390d96d794423e8c",
+      "status": "processed",
+      "pages": 23,
+      "elements": 618,
+      "counts": {
+        "text": 612,
+        "table": 2,
+        "image": 4
+      }
+    },
+    {
+      "file_name": "pci_tokenization_product_security_2015.pdf",
+      "doc_id": "208bbcfaf3c54f335ab2958d2acda41a7421868c",
+      "status": "processed",
+      "pages": 84,
+      "elements": 852,
+      "counts": {
+        "text": 783,
+        "table": 58,
+        "image": 11
+      }
+    },
+    {
+      "file_name": "PRBGazetteNotification06052025.pdf",
+      "doc_id": "c3f9947d2e628e18d854ca273cbf67cdf327b969",
+      "status": "processed",
+      "pages": 2,
+      "elements": 32,
+      "counts": {
+        "text": 32,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "PRBGazetteNotification06052027.pdf",
+      "doc_id": "c3f9947d2e628e18d854ca273cbf67cdf327b969",
+      "status": "duplicate",
+      "duplicate_of": "PRBGazetteNotification06052025.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "PSCP2005_IndustryPanel.pdf",
+      "doc_id": "d44d957c18c3f702175e9b14d91d2ed78fedf978",
+      "status": "processed",
+      "pages": 22,
+      "elements": 370,
+      "counts": {
+        "text": 370,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "PSR18052026F1F00E3C79BF4C1C8A4BFE58DAEFDAFD.pdf",
+      "doc_id": "9876cd52eb2bd29f82e12726781d4642b67e055a",
+      "status": "processed",
+      "pages": 51,
+      "elements": 2021,
+      "counts": {
+        "text": 2001,
+        "table": 19,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "PSR18052026F1F00E3C79BF4C1C8A4BFE58DAEFDAFDA.pdf",
+      "doc_id": "9876cd52eb2bd29f82e12726781d4642b67e055a",
+      "status": "duplicate",
+      "duplicate_of": "PSR18052026F1F00E3C79BF4C1C8A4BFE58DAEFDAFD.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "PSR270120251BEE95CF47F2426B9740075D405FA070.pdf",
+      "doc_id": "bff6e884730bdbbd79d9ada842c34b3d0bf1f01c",
+      "status": "processed",
+      "pages": 72,
+      "elements": 1454,
+      "counts": {
+        "text": 1382,
+        "table": 23,
+        "image": 49
+      }
+    },
+    {
+      "file_name": "PSR270120251BEE95CF47F2426B9740075D405FA0703.pdf",
+      "doc_id": "bff6e884730bdbbd79d9ada842c34b3d0bf1f01c",
+      "status": "duplicate",
+      "duplicate_of": "PSR270120251BEE95CF47F2426B9740075D405FA070.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "recovery-financial-market-infrastructures-revised-report.pdf",
+      "doc_id": "cc3f7c231901229e04212e1cc1beb61b552d1a6c",
+      "status": "processed",
+      "pages": 32,
+      "elements": 338,
+      "counts": {
+        "text": 337,
+        "table": 1,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "RM3702 Customer guidance notes_0.pdf",
+      "doc_id": "ac7087ae0d85a2c3de4a1eb360daf49590b3d540",
+      "status": "processed",
+      "pages": 20,
+      "elements": 602,
+      "counts": {
+        "text": 588,
+        "table": 8,
+        "image": 6
+      }
+    },
+    {
+      "file_name": "roles-central-banks-and-central-bank-money-2-25-evolving-payment-system.pdf",
+      "doc_id": "55228b9cff5206e93a6f698facf8d9fc6dc2b3a1",
+      "status": "processed",
+      "pages": 59,
+      "elements": 592,
+      "counts": {
+        "text": 579,
+        "table": 9,
+        "image": 4
+      }
+    },
+    {
+      "file_name": "roles-central-banks-and-central-bank-money-evolving-payment-system.pdf",
+      "doc_id": "55228b9cff5206e93a6f698facf8d9fc6dc2b3a1",
+      "status": "duplicate",
+      "duplicate_of": "roles-central-banks-and-central-bank-money-2-25-evolving-payment-system.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "sbs-conference_registration_system.pptx",
+      "doc_id": "34292b51774f0c40f03923719bbc94fd05720fad",
+      "status": "processed",
+      "pages": 3,
+      "elements": 3,
+      "counts": {
+        "text": 3,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "Solution+brief+-+Merchant+Acquiring+Services.pdf",
+      "doc_id": "6c3bf42608f054296db95fcd281ac370e866f967",
+      "status": "processed",
+      "pages": 3,
+      "elements": 60,
+      "counts": {
+        "text": 58,
+        "table": 0,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "TOKENISATIONCARDISSUINGBANKS2F413F22B12E4F85BBCB1DB662362234.pdf",
+      "doc_id": "b74a08ba7ca140c33f1af4424cc80c982016f554",
+      "status": "processed",
+      "pages": 2,
+      "elements": 33,
+      "counts": {
+        "text": 32,
+        "table": 0,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "TOKENISATIONCARDISSUINGBANKS2F413F22B12E4F85BBCB1DB6623622341.pdf",
+      "doc_id": "b74a08ba7ca140c33f1af4424cc80c982016f554",
+      "status": "duplicate",
+      "duplicate_of": "TOKENISATIONCARDISSUINGBANKS2F413F22B12E4F85BBCB1DB662362234.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "visa-rules-public.pdf",
+      "doc_id": "b3ac5d93db898c65185be07f297c1622697eb34a",
+      "status": "processed",
+      "pages": 936,
+      "elements": 16389,
+      "counts": {
+        "text": 15778,
+        "table": 610,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "visa_core_rules_public_apr2024.pdf",
+      "doc_id": "a09022a9e8ae7d231e7fa0ecee50ad968df57b60",
+      "status": "processed",
+      "pages": 942,
+      "elements": 16738,
+      "counts": {
+        "text": 16141,
+        "table": 597,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "wang.pdf",
+      "doc_id": "ee04a0d9ca8f4f2e8fce5e308ca1549bd91f0e25",
+      "status": "processed",
+      "pages": 24,
+      "elements": 284,
+      "counts": {
+        "text": 284,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "working-paper-1023-monetary-policy-press-releases-international-comparison.pdf",
+      "doc_id": "e7209303494c9023402c2d66c0101387b7779f8c",
+      "status": "processed",
+      "pages": 42,
+      "elements": 1027,
+      "counts": {
+        "text": 963,
+        "table": 8,
+        "image": 56
+      }
+    },
+    {
+      "file_name": "working-paper-1135-artificial-intelligence-services-globalisation-and-income-inequality.pdf",
+      "doc_id": "0903fe940987c5091a24378d9703466736333b5e",
+      "status": "processed",
+      "pages": 35,
+      "elements": 453,
+      "counts": {
+        "text": 443,
+        "table": 10,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "working-paper-1179-impact-artificial-intelligence-output-and-inflation.pdf",
+      "doc_id": "5274e7bac6e284a3c9596c6dc1600b4212022a58",
+      "status": "processed",
+      "pages": 42,
+      "elements": 814,
+      "counts": {
+        "text": 810,
+        "table": 2,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "working-paper-880-rise-central-bank-digital-currencies-drivers-approaches-and-technologies.pdf",
+      "doc_id": "aa8c6b6eead0077b038837191e83ec14b0166023",
+      "status": "processed",
+      "pages": 44,
+      "elements": 461,
+      "counts": {
+        "text": 437,
+        "table": 9,
+        "image": 15
+      }
+    },
+    {
+      "file_name": "worldbank_fps_preliminary_analysis.pdf",
+      "doc_id": "93f7e8fb9b82bfb909c7e7e67b381ea014ccb9a6",
+      "status": "processed",
+      "pages": 24,
+      "elements": 356,
+      "counts": {
+        "text": 351,
+        "table": 2,
+        "image": 3
+      }
+    },
+    {
+      "file_name": "worldbank_risks_in_fps_2021_pdf.pdf",
+      "doc_id": "0897ee004474f960edb26b7747717be96e5d4d77",
+      "status": "processed",
+      "pages": 20,
+      "elements": 142,
+      "counts": {
+        "text": 142,
+        "table": 0,
+        "image": 0
+      }
+    },
+    {
+      "file_name": "wpiea2021204-print-pdf.pdf",
+      "doc_id": "b628812435dad7db4830495b11fd823e377f7344",
+      "status": "processed",
+      "pages": 26,
+      "elements": 468,
+      "counts": {
+        "text": 462,
+        "table": 5,
+        "image": 1
+      }
+    },
+    {
+      "file_name": "wpiea2022217-print-pdf.pdf",
+      "doc_id": "81344f80c8e4ae3a7d0e464a06aabedbe506eb78",
+      "status": "processed",
+      "pages": 57,
+      "elements": 860,
+      "counts": {
+        "text": 846,
+        "table": 1,
+        "image": 13
+      }
+    },
+    {
+      "file_name": "wpiea2023020-print-pdf.pdf",
+      "doc_id": "ef866cc81d55fd4959c3fbe9da50f8f58764b341",
+      "status": "processed",
+      "pages": 36,
+      "elements": 326,
+      "counts": {
+        "text": 316,
+        "table": 6,
+        "image": 4
+      }
+    },
+    {
+      "file_name": "wpiea20230201-print-pdf.pdf",
+      "doc_id": "ef866cc81d55fd4959c3fbe9da50f8f58764b341",
+      "status": "duplicate",
+      "duplicate_of": "wpiea2023020-print-pdf.pdf",
+      "pages": 0,
+      "elements": 0,
+      "counts": {
+        "text": 0,
+        "table": 0,
+        "image": 0
+      }
     }
   ],
   "totals": {
-    "documents": 11,
-    "processed": 9,
-    "duplicates": 2,
+    "documents": 103,
+    "processed": 75,
+    "duplicates": 28,
     "failed": 0,
-    "elements": 2872,
+    "elements": 73234,
     "counts": {
-      "text": 2827,
-      "table": 27,
-      "image": 18
+      "text": 70764,
+      "table": 1785,
+      "image": 685
     }
   }
 }
