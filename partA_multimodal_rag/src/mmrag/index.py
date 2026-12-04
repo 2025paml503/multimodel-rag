@@ -10,7 +10,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 
-EMBED_MODEL = "embeddinggemma"
+EMBED_MODEL = "embeddinggemma-2"
 OLLAMA_EMBED_URL = "http://localhost:11434/api/embed"
 CHUNK_TOKENS = 400
 CHUNK_OVERLAP = 50
