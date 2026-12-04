@@ -1,0 +1,39 @@
+{
+  "documents": [
+    {
+      "file_name": "06-Business Context.pptx",
+      "doc_id": "e820205236852e68fa2f67d3e91636d845e183f4",
+      "status": "processed",
+      "pages": 52,
+      "elements": 57,
+      "counts": {
+        "text": 52,
+        "table": 3,
+        "image": 2
+      }
+    },
+    {
+      "file_name": "09PAYMENT290526C6588B796E664822A2BD0DEB6452CAD4.pdf",
+      "doc_id": "ac62ed828a03f16921bef92ce24917220331b3d4",
+      "status": "processed",
+      "pages": 12,
+      "elements": 690,
+      "counts": {
+        "text": 688,
+        "table": 2,
+        "image": 0
+      }
+    }
+  ],
+  "totals": {
+    "documents": 2,
+    "processed": 2,
+    "duplicates": 0,
+    "elements": 747,
+    "counts": {
+      "text": 740,
+      "table": 5,
+      "image": 2
+    }
+  }
+}
