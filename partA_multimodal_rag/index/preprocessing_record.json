@@ -139,6 +139,7 @@
     "documents": 11,
     "processed": 9,
     "duplicates": 2,
+    "failed": 0,
     "elements": 2872,
     "counts": {
       "text": 2827,

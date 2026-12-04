@@ -103,10 +103,14 @@ def get_image_caption(image_bytes, image_hash, no_vision, caption_cache):
     if no_vision:
         return "[Image captioning disabled]"
     if image_hash not in caption_cache:
-        caption_cache[image_hash] = ollama_image_prompt(
-            image_bytes,
-            "Describe this image for a search index. Include visible text when readable.",
-        )
+        try:
+            caption_cache[image_hash] = ollama_image_prompt(
+                image_bytes,
+                "Describe this image for a search index. Include visible text when readable.",
+            )
+        except Exception as error:
+            print(f"  Skipping image caption ({type(error).__name__}: {error})", flush=True)
+            return ""
         return caption_cache[image_hash]
     return caption_cache[image_hash]
 
@@ -235,11 +239,15 @@ def process_pdf(path, doc_info, max_pages, no_vision, caption_cache, seen_images
 
         if not text_found and not tables and not no_vision:
             page_image = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).tobytes("png")
-            ocr_text = ollama_image_prompt(
-                page_image,
-                "Transcribe all readable text on this document page. Preserve its reading order. "
-                "Return only the transcription.",
-            )
+            try:
+                ocr_text = ollama_image_prompt(
+                    page_image,
+                    "Transcribe all readable text on this document page. Preserve its reading order. "
+                    "Return only the transcription.",
+                )
+            except Exception as error:
+                print(f"  Skipping OCR for page {page_number} ({type(error).__name__}: {error})", flush=True)
+                ocr_text = ""
             add_element(
                 elements, counts, doc_info["doc_id"], doc_info["file_name"],
                 doc_info["doc_type"], page_number, "text", section,
@@ -388,6 +396,7 @@ def summarize(records, element_count):
         "documents": len(records),
         "processed": sum(record["status"] == "processed" for record in records),
         "duplicates": sum(record["status"] == "duplicate" for record in records),
+        "failed": sum(record["status"] == "failed" for record in records),
         "elements": element_count,
         "counts": {
             modality: sum(record["counts"][modality] for record in records)
@@ -485,16 +494,33 @@ def main():
                 "doc_type": path.suffix.lower().lstrip("."),
             }
 
-            if path.suffix.lower() == ".pdf":
-                elements, counts, pages = process_pdf(
-                    path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
-                )
-            else:
-                with tempfile.TemporaryDirectory() as temp_dir:
-                    pptx_path = convert_ppt(path, temp_dir) if path.suffix.lower() == ".ppt" else path
-                    elements, counts, pages = process_pptx(
-                        pptx_path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
+            try:
+                if path.suffix.lower() == ".pdf":
+                    elements, counts, pages = process_pdf(
+                        path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
                     )
+                else:
+                    with tempfile.TemporaryDirectory() as temp_dir:
+                        pptx_path = convert_ppt(path, temp_dir) if path.suffix.lower() == ".ppt" else path
+                        elements, counts, pages = process_pptx(
+                            pptx_path, doc_info, args.max_pages, args.no_vision, caption_cache, seen_images,
+                        )
+            except Exception as error:
+                records.append({
+                    "file_name": path.name,
+                    "doc_id": file_hash,
+                    "status": "failed",
+                    "pages": 0,
+                    "elements": 0,
+                    "counts": {"text": 0, "table": 0, "image": 0},
+                    "error": f"{type(error).__name__}: {error}",
+                })
+                print(f"  Failed to process {path.name}: {type(error).__name__}: {error}", flush=True)
+                save_json(record_path, {
+                    "documents": records,
+                    "totals": summarize(records, len(all_elements)),
+                })
+                continue
 
             for element in elements:
                 elements_file.write(json.dumps(element, ensure_ascii=False) + "\n")
@@ -521,7 +547,8 @@ def main():
     print(
         f"Totals: {totals['processed']} documents, {totals['elements']} elements "
         f"(text={totals['counts']['text']}, table={totals['counts']['table']}, "
-        f"image={totals['counts']['image']}); duplicates={totals['duplicates']}",
+        f"image={totals['counts']['image']}); duplicates={totals['duplicates']}; "
+        f"failed={totals['failed']}",
         flush=True,
     )
     print(f"Wrote {elements_path} and {record_path}")
