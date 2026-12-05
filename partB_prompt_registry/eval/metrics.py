@@ -135,4 +135,4 @@ def percentile(values: list[float], pct: float) -> float:
 
 def strip_think_tags(text: str) -> str:
     """Remove DeepSeek-style  thinking... response blocks."""
-    return re.sub(r" thinking.*? response", "", text or "", flags=re.DOTALL).strip()
+    return re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL).strip()

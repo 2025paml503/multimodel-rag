@@ -47,7 +47,7 @@ def evaluate_case(case: dict, provider_name: str, k: int, mode: str, variant: st
     topic = ontology.classify_topic(question)
     topic_filter = topic if topic != "other" else None
 
-    retrieved = _retrieval_list(question, k, mode, multimodal, topic_filter, case.get("modality"))
+    retrieved = _retrieval_list(question, k, mode, multimodal, topic_filter, "text")
     result = rag.answer(question, variant=variant, top_k=k, mode=mode, provider=provider_name,
                         multimodal=multimodal, use_cache=False)
     context = "\n".join(c["content"] for c in retrieved)

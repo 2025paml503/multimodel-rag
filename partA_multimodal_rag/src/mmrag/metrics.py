@@ -76,7 +76,7 @@ JUDGE_PROMPT = (
     "You are grading whether an answer is Faithful to the supplied context.\n"
     "Score 1-5 where 5 = every claim is supported by the context and cites a block, "
     "1 = the answer invents facts not in the context.\n"
-    "Return ONLY JSON: {\"score\": <int>, \"supported\": <bool>}.\n\n"
+    "Return ONLY JSON: {{\"score\": <int>, \"supported\": <bool>}}.\n\n"
     "Context:\n{context}\n\nQuestion: {question}\nAnswer: {answer}"
 )
 

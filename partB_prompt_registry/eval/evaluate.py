@@ -353,7 +353,7 @@ def run_case(entry, case: dict, provider, model: str, seeds: dict) -> dict:
 
     parsed = None
     try:
-        parsed = json.loads(repair_json(raw))
+        parsed = json.loads(raw)
     except (ValueError, json.JSONDecodeError):
         row["error"] = "json_parse_error"
 
