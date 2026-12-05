@@ -1,0 +1,39 @@
+{
+  "count": 3,
+  "summary": {
+    "count": 3,
+    "recall_at_k": 0.6667,
+    "mrr": 0.6667,
+    "faithfulness": 1.0,
+    "refusal_rate": 0.0
+  },
+  "rows": [
+    {
+      "id": "synth_0",
+      "question": "What does the document say about Example Problem Statement?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_1",
+      "question": "What does the document say about The Context Diagram?",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_2",
+      "question": "What does the document say about Purpose, Advantage, Measurement?",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    }
+  ]
+}

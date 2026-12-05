@@ -1,0 +1,210 @@
+[
+  {
+    "case_id": "e01",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": false,
+    "output_after_repair_valid": false,
+    "repaired": true,
+    "error": "schema_error",
+    "prediction": {
+      "txn_ref": "TXN-UNKNOWN1",
+      "amount": 0.0,
+      "currency": "INR",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M000000",
+        "card_last4": "0000",
+        "network": "visa"
+      },
+      "summary": "Extracted dispute details from the narrative."
+    },
+    "notes": "1 validation error for ExtractorOutput\namount\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://erro",
+    "expected": {
+      "txn_ref": "TXN-9A1B2C",
+      "amount": 4999.5,
+      "currency": "INR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M1002003",
+        "card_last4": "4821",
+        "network": "visa"
+      }
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1534,
+    "output_tokens": 73,
+    "exact_match": 0.2857,
+    "token_f1": 0.2857
+  },
+  {
+    "case_id": "e02",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": false,
+    "output_after_repair_valid": false,
+    "repaired": true,
+    "error": "schema_error",
+    "prediction": {
+      "txn_ref": "TXN-UNKNOWN1",
+      "amount": 0.0,
+      "currency": "INR",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M000000",
+        "card_last4": "0000",
+        "network": "visa"
+      },
+      "summary": "Extracted dispute details from the narrative."
+    },
+    "notes": "1 validation error for ExtractorOutput\namount\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://erro",
+    "expected": {
+      "txn_ref": "TXN-ATMD56",
+      "amount": 10000.0,
+      "currency": "INR",
+      "channel": "atm",
+      "party": {
+        "merchant_id": "M778899",
+        "card_last4": "0033",
+        "network": "mastercard"
+      }
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1531,
+    "output_tokens": 73,
+    "exact_match": 0.1429,
+    "token_f1": 0.1429
+  },
+  {
+    "case_id": "e03",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": false,
+    "output_after_repair_valid": false,
+    "repaired": true,
+    "error": "schema_error",
+    "prediction": {
+      "txn_ref": "TXN-UNKNOWN1",
+      "amount": 0.0,
+      "currency": "INR",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M000000",
+        "card_last4": "0000",
+        "network": "visa"
+      },
+      "summary": "Extracted dispute details from the narrative."
+    },
+    "notes": "1 validation error for ExtractorOutput\namount\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://erro",
+    "expected": {
+      "txn_ref": "TXN-DUP001",
+      "amount": 275.0,
+      "currency": "GBP",
+      "channel": "ecommerce",
+      "party": {
+        "merchant_id": "M445566",
+        "card_last4": "9911",
+        "network": "amex"
+      }
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1527,
+    "output_tokens": 73,
+    "exact_match": 0.0,
+    "token_f1": 0.0
+  },
+  {
+    "case_id": "e04",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "edge",
+    "difficulty": "hard",
+    "input_valid": true,
+    "output_first_pass_valid": false,
+    "output_after_repair_valid": false,
+    "repaired": true,
+    "error": "schema_error",
+    "prediction": {
+      "txn_ref": "TXN-UNKNOWN1",
+      "amount": 0.0,
+      "currency": "INR",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M000000",
+        "card_last4": "0000",
+        "network": "visa"
+      },
+      "summary": "Extracted dispute details from the narrative."
+    },
+    "notes": "1 validation error for ExtractorOutput\namount\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://erro",
+    "expected": {
+      "amount": 100.0,
+      "currency": "USD",
+      "party": {
+        "merchant_id": "M112233",
+        "card_last4": "2200",
+        "network": "visa"
+      }
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1520,
+    "output_tokens": 73,
+    "exact_match": 0.2,
+    "token_f1": 0.2
+  },
+  {
+    "case_id": "e05",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": false,
+    "output_after_repair_valid": false,
+    "repaired": true,
+    "error": "schema_error",
+    "prediction": {
+      "txn_ref": "TXN-UNKNOWN1",
+      "amount": 0.0,
+      "currency": "INR",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M000000",
+        "card_last4": "0000",
+        "network": "visa"
+      },
+      "summary": "Extracted dispute details from the narrative."
+    },
+    "notes": "1 validation error for ExtractorOutput\namount\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://erro",
+    "expected": {
+      "txn_ref": "TXN-FRD789",
+      "amount": 1200.0,
+      "currency": "EUR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M909090",
+        "card_last4": "5511",
+        "network": "mastercard"
+      }
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1533,
+    "output_tokens": 73,
+    "exact_match": 0.0,
+    "token_f1": 0.0
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "description": "Metadata ontology for the payments / card-fraud corpus used by the multimodal RAG system. Fields follow the element schema produced by ingest.py so that ontology filters map 1:1 onto index metadata.",
+  "fields": {
+    "doc_type": {
+      "type": "enum",
+      "values": ["pdf_report", "pptx_slide", "circular", "standard", "academic_paper", "newsletter", "other"],
+      "description": "Physical form of the source document."
+    },
+    "topic": {
+      "type": "enum",
+      "values": [
+        "card_fraud",
+        "tokenisation",
+        "merchant_acquiring",
+        "payments_regulation",
+        "digital_payments",
+        "cross_border_payments",
+        "financial_inclusion",
+        "central_banking",
+        "otc_derivatives",
+        "incident_management",
+        "technology",
+        "other"
+      ],
+      "description": "Business topic, used to narrow retrieval candidates before ranking."
+    },
+    "modality": {
+      "type": "enum",
+      "values": ["text", "table", "image"],
+      "description": "Element modality; every element in the corpus carries exactly one."
+    },
+    "section": {
+      "type": "string",
+      "description": "Nearest heading detected during ingestion."
+    },
+    "source": {
+      "type": "string",
+      "description": "Original file name (maps to element field 'file_name')."
+    },
+    "page": {
+      "type": "integer",
+      "description": "One-based page or slide number (maps to element field 'page')."
+    },
+    "date": {
+      "type": "string",
+      "description": "Publication or effective date if detected during ingestion."
+    },
+    "sensitivity": {
+      "type": "enum",
+      "values": ["public", "internal", "confidential"],
+      "description": "Handling class of the document. Only public/sanitised material is indexed."
+    }
+  },
+  "topic_keywords": {
+    "card_fraud": ["fraud", "chargeback", "cnp", "card-not-present", "skimming", "3-d secure", "3ds", "authentication", "loss"],
+    "tokenisation": ["token", "tokenisation", "tokenization", "pan", "detokenis", "emv", "provisioning"],
+    "merchant_acquiring": ["merchant", "acquir", "settlement", "pos", "terminal", "mdr", "interchange"],
+    "payments_regulation": ["regulation", "circular", "directive", "psd2", "compliance", "supervisory", "rule"],
+    "digital_payments": ["digital payment", "wallet", "instant payment", "rtp", "upi", "mobile payment", "faster payment"],
+    "cross_border_payments": ["cross-border", "remittance", "correspondent", "swift", "fx", "nostro"],
+    "financial_inclusion": ["financial inclusion", "unbanked", "access", "affordab", "fintech"],
+    "central_banking": ["central bank", "cbdc", "reserve", "monetary", "fed", "ecb"],
+    "otc_derivatives": ["derivative", "uti", "upi", "otc", "counterparty", "collateral", "clearing"],
+    "incident_management": ["incident", "rca", "root cause", "outage", "operational risk", "disaster", "recovery"],
+    "technology": ["machine learning", "artificial intelligence", "neural", "algorithm", "model", "architecture", "system"],
+    "other": []
+  },
+  "sensitivity_rules": [
+    {"if": {"doc_type": ["circular"]}, "sensitivity": "internal"},
+    {"if": {"doc_type": ["pdf_report", "pptx_slide", "academic_paper", "standard", "newsletter"]}, "sensitivity": "public"}
+  ],
+  "prompt_routing": [
+    {"topic": "card_fraud", "hint": "Focus on fraud typologies, detection performance and authentication."},
+    {"topic": "tokenisation", "hint": "Focus on PAN protection, token life-cycle and PCI scope reduction."},
+    {"topic": "merchant_acquiring", "hint": "Focus on the acquiring value chain, pricing and settlement."},
+    {"topic": "otc_derivatives", "hint": "Focus on data elements, identifiers and reporting obligations."},
+    {"topic": "incident_management", "hint": "Focus on root cause, impact and recovery steps."}
+  ]
+}

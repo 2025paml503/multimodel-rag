@@ -1,0 +1,63 @@
+{
+  "model": "mock",
+  "provider": "mock",
+  "per_prompt": {
+    "dispute_classifier": {
+      "cases": 9,
+      "schema_valid_first_pass": 1.0,
+      "schema_valid_after_repair": 1.0,
+      "repair_rate": 0.0,
+      "p50_latency_s": 0.0,
+      "p95_latency_s": 0.001,
+      "avg_input_tokens": 1060.4,
+      "avg_output_tokens": 46.9,
+      "category_accuracy": 1.0,
+      "severity_accuracy": 0.8889,
+      "routing_accuracy": 0.8889,
+      "category_macro_f1": 1.0
+    },
+    "dispute_extractor": {
+      "cases": 5,
+      "schema_valid_first_pass": 0.0,
+      "schema_valid_after_repair": 0.0,
+      "repair_rate": 1.0,
+      "p50_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "avg_input_tokens": 1529.0,
+      "avg_output_tokens": 73.0,
+      "field_exact_match": 0.1257,
+      "field_token_f1": 0.1257
+    },
+    "dispute_validator": {
+      "cases": 4,
+      "schema_valid_first_pass": 1.0,
+      "schema_valid_after_repair": 1.0,
+      "repair_rate": 0.0,
+      "p50_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "avg_input_tokens": 1059.8,
+      "avg_output_tokens": 30.8,
+      "is_valid_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "avg_rule_violations": 0.0
+    },
+    "dispute_summariser": {
+      "cases": 3,
+      "schema_valid_first_pass": 1.0,
+      "schema_valid_after_repair": 1.0,
+      "repair_rate": 0.0,
+      "p50_latency_s": 0.0,
+      "p95_latency_s": 0.0,
+      "avg_input_tokens": 1030.7,
+      "avg_output_tokens": 72.3,
+      "rubric": 0.8833
+    }
+  },
+  "overall": {
+    "cases": 21,
+    "schema_valid_first_pass": 0.7619,
+    "schema_valid_after_repair": 0.7619,
+    "p50_latency_s": 0.0,
+    "p95_latency_s": 0.0
+  }
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "case_id": "s01",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-9A1B2C",
+      "narrative": "The dispute TXN-9A1B2C was assessed and the recommended action is escalate.",
+      "next_steps": [
+        "Notify the fraud command team",
+        "Freeze the affected card"
+      ],
+      "customer_facing": "Our specialist team is reviewing your case and will contact you shortly."
+    },
+    "expected": {
+      "keywords": [
+        "escalat",
+        "fraud command"
+      ]
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1032,
+    "output_tokens": 81,
+    "rubric": 0.65
+  },
+  {
+    "case_id": "s02",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "easy",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-DUP001",
+      "narrative": "The dispute TXN-DUP001 was assessed and the recommended action is auto_refund.",
+      "next_steps": [
+        "Process the refund",
+        "Notify the cardholder"
+      ],
+      "customer_facing": "A refund has been initiated for your transaction."
+    },
+    "expected": {
+      "keywords": [
+        "refund"
+      ]
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1031,
+    "output_tokens": 68,
+    "rubric": 1.0
+  },
+  {
+    "case_id": "s03",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-REJ001",
+      "narrative": "The dispute TXN-REJ001 was assessed and the recommended action is reject.",
+      "next_steps": [
+        "Record the decision in the case log"
+      ],
+      "customer_facing": "Your dispute for this transaction falls outside the eligible window."
+    },
+    "expected": {
+      "keywords": [
+        "outside",
+        "window"
+      ]
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1029,
+    "output_tokens": 68,
+    "rubric": 1.0
+  }
+]

@@ -1,0 +1,9 @@
+model,prompt_id,cases,schema_first_pass,task_metric,p50_latency_s,p95_latency_s,avg_input_tokens,avg_output_tokens
+mock,dispute_classifier,9,1.0,1.0,0.0,0.001,1060.4,46.9
+mock,dispute_extractor,5,0.0,0.1257,0.0,0.0,1529.0,73.0
+mock,dispute_validator,4,1.0,1.0,0.0,0.0,1059.8,30.8
+mock,dispute_summariser,3,0.6667,0.55,0.0,0.0,687.7,49.7
+mock,dispute_classifier,9,1.0,1.0,0.0,0.001,1060.4,46.9
+mock,dispute_extractor,5,0.0,0.1257,0.0,0.0,1529.0,73.0
+mock,dispute_validator,4,1.0,1.0,0.0,0.0,1059.8,30.8
+mock,dispute_summariser,3,1.0,0.8833,0.0,0.0,1030.7,72.3

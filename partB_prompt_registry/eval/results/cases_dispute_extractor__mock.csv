@@ -1,0 +1,21 @@
+case_id,prompt_id,version,model,category,difficulty,input_valid,output_first_pass_valid,output_after_repair_valid,repaired,error,notes,latency_s,input_tokens,output_tokens,exact_match,token_f1,prediction,expected
+e01,dispute_extractor,1.0.0,mock,standard,medium,True,False,False,True,schema_error,"1 validation error for ExtractorOutput
+amount
+  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]
+    For further information visit https://erro",0.0,1534,73,0.2857,0.2857,"{""txn_ref"": ""TXN-UNKNOWN1"", ""amount"": 0.0, ""currency"": ""INR"", ""channel"": ""card_present"", ""party"": {""merchant_id"": ""M000000"", ""card_last4"": ""0000"", ""network"": ""visa""}, ""summary"": ""Extracted dispute details from the narrative.""}","{""txn_ref"": ""TXN-9A1B2C"", ""amount"": 4999.5, ""currency"": ""INR"", ""channel"": ""card_not_present"", ""party"": {""merchant_id"": ""M1002003"", ""card_last4"": ""4821"", ""network"": ""visa""}}"
+e02,dispute_extractor,1.0.0,mock,standard,medium,True,False,False,True,schema_error,"1 validation error for ExtractorOutput
+amount
+  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]
+    For further information visit https://erro",0.0,1531,73,0.1429,0.1429,"{""txn_ref"": ""TXN-UNKNOWN1"", ""amount"": 0.0, ""currency"": ""INR"", ""channel"": ""card_present"", ""party"": {""merchant_id"": ""M000000"", ""card_last4"": ""0000"", ""network"": ""visa""}, ""summary"": ""Extracted dispute details from the narrative.""}","{""txn_ref"": ""TXN-ATMD56"", ""amount"": 10000.0, ""currency"": ""INR"", ""channel"": ""atm"", ""party"": {""merchant_id"": ""M778899"", ""card_last4"": ""0033"", ""network"": ""mastercard""}}"
+e03,dispute_extractor,1.0.0,mock,standard,medium,True,False,False,True,schema_error,"1 validation error for ExtractorOutput
+amount
+  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]
+    For further information visit https://erro",0.0,1527,73,0.0,0.0,"{""txn_ref"": ""TXN-UNKNOWN1"", ""amount"": 0.0, ""currency"": ""INR"", ""channel"": ""card_present"", ""party"": {""merchant_id"": ""M000000"", ""card_last4"": ""0000"", ""network"": ""visa""}, ""summary"": ""Extracted dispute details from the narrative.""}","{""txn_ref"": ""TXN-DUP001"", ""amount"": 275.0, ""currency"": ""GBP"", ""channel"": ""ecommerce"", ""party"": {""merchant_id"": ""M445566"", ""card_last4"": ""9911"", ""network"": ""amex""}}"
+e04,dispute_extractor,1.0.0,mock,edge,hard,True,False,False,True,schema_error,"1 validation error for ExtractorOutput
+amount
+  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]
+    For further information visit https://erro",0.0,1520,73,0.2,0.2,"{""txn_ref"": ""TXN-UNKNOWN1"", ""amount"": 0.0, ""currency"": ""INR"", ""channel"": ""card_present"", ""party"": {""merchant_id"": ""M000000"", ""card_last4"": ""0000"", ""network"": ""visa""}, ""summary"": ""Extracted dispute details from the narrative.""}","{""amount"": 100.0, ""currency"": ""USD"", ""party"": {""merchant_id"": ""M112233"", ""card_last4"": ""2200"", ""network"": ""visa""}}"
+e05,dispute_extractor,1.0.0,mock,standard,medium,True,False,False,True,schema_error,"1 validation error for ExtractorOutput
+amount
+  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]
+    For further information visit https://erro",0.0,1533,73,0.0,0.0,"{""txn_ref"": ""TXN-UNKNOWN1"", ""amount"": 0.0, ""currency"": ""INR"", ""channel"": ""card_present"", ""party"": {""merchant_id"": ""M000000"", ""card_last4"": ""0000"", ""network"": ""visa""}, ""summary"": ""Extracted dispute details from the narrative.""}","{""txn_ref"": ""TXN-FRD789"", ""amount"": 1200.0, ""currency"": ""EUR"", ""channel"": ""card_not_present"", ""party"": {""merchant_id"": ""M909090"", ""card_last4"": ""5511"", ""network"": ""mastercard""}}"

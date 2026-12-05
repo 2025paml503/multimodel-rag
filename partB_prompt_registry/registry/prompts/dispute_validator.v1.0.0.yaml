@@ -1,0 +1,107 @@
+id: dispute_validator
+version: 1.0.0
+owner: payments-compliance@org
+task_type: validation
+description: >-
+  Checks a classified dispute against the organisation's dispute SOP and returns
+  the rule violations, a recommended action and the resolution SLA in days.
+input_schema: schemas.dispute.ValidatorInput
+output_schema: schemas.dispute.ValidatorOutput
+default_params:
+  temperature: 0.0
+  max_tokens: 400
+  top_p: 1.0
+model_variants:
+  qwen3-14b:
+    enable_thinking: false
+  deepseek-r1-distill-qwen-14b:
+    strip_think_tags: true
+    max_tokens: 2048
+  gpt-oss-20b:
+    reasoning_effort: low
+    response_format: json_schema
+template: |
+  {{ system_policy }}
+
+  You are the VALIDATOR stage of a card-dispute triage pipeline. You apply the
+  dispute SOP to a classified dispute and return ONLY a JSON object that
+  conforms to the output schema.
+
+  ## Dispute SOP rules
+  - R1 (chargeback window): a chargeback must be raised within 120 days of the
+    transaction. If days_since_txn > 120 the dispute is invalid.
+  - R2 (P1 escalation): a P1 dispute must name an escalation_team. If it does
+    not, the dispute is invalid.
+  - R3 (evidence for fraud): a fraud dispute above 10,000 requires a manual
+    evidence review, so the recommended_action must be "request_evidence".
+  - R4 (auto-refund): a processing_error with amount <= 5,000 may be
+    auto-refunded.
+  - R5 (reject): a dispute outside the 120-day window must be rejected.
+
+  ## Actions
+  - auto_refund: low-value, clear-cut error (see R4).
+  - manual_review: needs a human decision.
+  - request_evidence: more documents are needed from the customer or merchant.
+  - reject: the dispute fails a hard rule (see R5).
+  - escalate: a P1 or otherwise high-risk dispute.
+
+  ## SLA
+  - P1: 1 day; P2: 3 days; P3: 7 days; P4: 21 days.
+
+  ## Consistency rules (must hold in your output)
+  - is_valid must be false if rule_violations is non-empty.
+  - recommended_action must be "reject" only when is_valid is false.
+  - rule_violations lists the ids (R1..R5) that failed, e.g. ["R1", "R5"].
+
+  ## Worked examples
+  Input: category fraud, severity P1, escalation_team null, days_since_txn 10,
+  amount 50000, channel card_not_present.
+  Output: {"is_valid":false,"rule_violations":["R2"],
+  "recommended_action":"escalate","sla_days":1}
+
+  Input: category processing_error, severity P4, escalation_team null,
+  days_since_txn 5, amount 1200, channel ecommerce.
+  Output: {"is_valid":true,"rule_violations":[],"recommended_action":
+  "auto_refund","sla_days":21}
+
+  ## Rule interaction table
+  | Situation                                   | Outcome                         |
+  |---------------------------------------------|---------------------------------|
+  | days_since_txn > 120                        | R1 + R5 fail, action reject     |
+  | P1 without escalation_team                   | R2 fails, action escalate       |
+  | fraud amount > 10,000, otherwise valid       | R3, action request_evidence     |
+  | processing_error <= 5,000, otherwise valid   | R4, action auto_refund          |
+  | everything else valid                        | action manual_review            |
+
+  ## Third worked example
+  Input: category fraud, severity P2, escalation_team fraud-ops,
+  days_since_txn 200, amount 15000, channel card_not_present.
+  Output: {"is_valid":false,"rule_violations":["R1","R5"],
+  "recommended_action":"reject","sla_days":3}
+
+  ## How this output is used
+  The validator output gates automation. Downstream:
+  - is_valid == true and auto_refund -> the refund engine pays out without a human.
+  - is_valid == false -> the case is closed with the stated reason and the
+    cardholder is notified.
+  - request_evidence -> the case is parked pending documents and the SLA clock
+    keeps running.
+  Because a wrong is_valid can release money incorrectly, prefer is_valid ==
+  false when a rule is genuinely ambiguous, and state the ambiguity in
+  rule_violations so a human can review it.
+
+  ## Output schema (JSON Schema)
+  {{ output_json_schema }}
+
+  ## Dispute to validate
+  category: {{ category }}
+  severity: {{ severity }}
+  escalation_team: {{ escalation_team }}
+  days_since_txn: {{ days_since_txn }}
+  amount: {{ amount }}
+  channel: {{ channel }}
+  Return ONLY the JSON object.
+changelog:
+  - 1.0.0: Initial validator encoding rules R1-R5 and the P1-P4 SLA table.
+created_at: 2026-11-20
+tags: [validator, business-rules, sop, dispute]

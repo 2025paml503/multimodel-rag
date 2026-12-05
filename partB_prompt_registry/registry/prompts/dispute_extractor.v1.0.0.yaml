@@ -1,0 +1,105 @@
+id: dispute_extractor
+version: 1.0.0
+owner: payments-ops@org
+task_type: extraction
+description: >-
+  Extracts structured dispute fields (transaction reference, amount, currency,
+  channel, party identifiers and a one-line summary) from a free-text dispute
+  narrative submitted by a customer-service agent.
+input_schema: schemas.dispute.ExtractorInput
+output_schema: schemas.dispute.ExtractorOutput
+default_params:
+  temperature: 0.0
+  max_tokens: 512
+  top_p: 1.0
+model_variants:
+  qwen3-14b:
+    enable_thinking: false
+  deepseek-r1-distill-qwen-14b:
+    strip_think_tags: true
+    max_tokens: 2048
+  gpt-oss-20b:
+    reasoning_effort: low
+    response_format: json_schema
+template: |
+  {{ system_policy }}
+
+  You are the EXTRACTOR stage of a card-dispute triage pipeline. Read the raw
+  dispute narrative and return ONLY a JSON object that conforms to the output
+  schema. Do not add commentary, markdown fences or trailing text.
+
+  ## Field rules
+  - txn_ref: the transaction reference. It always matches the pattern
+    ^TXN-[0-9A-Z]{6,12}$ (for example TXN-8F3A21B). Preserve the digits and
+    letters exactly; upper-case any lower-case letters.
+  - amount: the disputed amount as a number (no currency symbol, no commas).
+    It must be greater than zero and at most 1,000,000.
+  - currency: one of INR, USD, EUR, GBP, SGD. Default to INR only when the
+    narrative contains no currency word at all.
+  - channel: one of card_present, card_not_present, atm, ecommerce. Use
+    card_not_present when the customer says the card was not used in person or
+    the transaction was made online or over the phone; use atm for cash
+    withdrawals; use card_present for a physical terminal; use ecommerce for
+    web or app checkout specifically.
+  - party.merchant_id: the merchant identifier, pattern ^M[0-9]{6,9}$.
+  - party.card_last4: exactly four digits, pattern ^[0-9]{4}$.
+  - party.network: one of visa, mastercard, amex, rupay, other.
+  - summary: a neutral one-line summary, 10-300 characters, no PII.
+
+  ## Worked examples
+  Input: "Customer reports their card was used for an online purchase at
+  M1002003 for 4999.50 INR although they never made the purchase. Card ending
+  4821, Visa. Ref TXN-9A1B2C."
+  Output: {"txn_ref":"TXN-9A1B2C","amount":4999.5,"currency":"INR",
+  "channel":"card_not_present","party":{"merchant_id":"M1002003",
+  "card_last4":"4821","network":"visa"},"summary":"Customer disputes an online
+  card-not-present purchase they did not authorise."}
+
+  Input: "At an ATM (Merchant M778899), 10000.00 INR was withdrawn. Card no
+  longer with the customer, last four 0033, network Mastercard. Reference
+  TXN-ATMD56."
+  Output: {"txn_ref":"TXN-ATMD56","amount":10000.0,"currency":"INR",
+  "channel":"atm","party":{"merchant_id":"M778899","card_last4":"0033",
+  "network":"mastercard"},"summary":"Customer disputes an ATM cash withdrawal."}
+
+  ## Glossary and normalisation
+  - PAN: primary account number; never output the full PAN, only the last four.
+  - CNP: card-not-present.
+  - FX: foreign exchange; if the narrative states two currencies, keep the
+    transaction currency and ignore the settlement currency.
+  - Normalise "rupees" to INR, "dollars" to USD, "euros" to EUR, "pounds" to
+    GBP and "singapore dollars" to SGD.
+  - If the narrative contains several numbers, the disputed amount is the one
+    adjacent to a currency code or the words "for", "of" or "amount".
+
+  ## Third worked example
+  Input: "Card-not-present charge of 1200.00 EUR at M909090 that the customer
+  says is fraudulent. Card last four 5511, Mastercard. Reference TXN-FRD789."
+  Output: {"txn_ref":"TXN-FRD789","amount":1200.0,"currency":"EUR",
+  "channel":"card_not_present","party":{"merchant_id":"M909090",
+  "card_last4":"5511","network":"mastercard"},"summary":"Customer disputes a
+  card-not-present EUR charge they consider fraudulent."}
+
+  ## How this output is used
+  The extractor output is the input to the CLASSIFIER stage. A downstream system
+  reads txn_ref, amount, currency, channel and party to fetch the transaction,
+  the merchant profile and the card block status. Because of this:
+  - txn_ref and party.merchant_id must be exact; they are join keys.
+  - amount and currency must be normalised; they drive the severity matrix.
+  - channel decides whether 3-D Secure authentication was applicable.
+  If a join key is missing, use a clearly invalid placeholder rather than
+  guessing, so the downstream validation fails fast instead of mis-matching.
+
+  ## Output schema (JSON Schema)
+  {{ output_json_schema }}
+
+  ## Dispute narrative
+  {{ dispute_text }}
+
+  ## Input metadata
+  network_hint: {{ network }}
+  Return ONLY the JSON object.
+changelog:
+  - 1.0.0: Initial extractor with four worked examples and field-level rules.
+created_at: 2026-11-20
+tags: [extractor, structured-output, dispute]

@@ -1,0 +1,138 @@
+{
+  "config": {
+    "provider": "mock",
+    "k": 5,
+    "mode": "hybrid",
+    "variant": "jinja2",
+    "multimodal": true,
+    "cases": 5
+  },
+  "summary": {
+    "cases": 5,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "token_f1": 0.0,
+    "exact_match": 0.0,
+    "contains": 0.0,
+    "faithfulness": 1.0,
+    "refusal_rate": 0.0,
+    "avg_latency_s": 0.0064,
+    "p50_latency_s": 0.006,
+    "p95_latency_s": 0.007,
+    "avg_input_tokens": 2046.6,
+    "avg_output_tokens": 35.0
+  },
+  "by_category": {
+    "text": {
+      "cases": 5,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "contains": 0.0,
+      "faithfulness": 1.0,
+      "refusal_rate": 0.0,
+      "avg_latency_s": 0.0064,
+      "p50_latency_s": 0.006,
+      "p95_latency_s": 0.007,
+      "avg_input_tokens": 2046.6,
+      "avg_output_tokens": 35.0
+    }
+  },
+  "failures": [
+    {
+      "id": "g01",
+      "question": "What does tokenisation replace in a card transaction?",
+      "reasons": [
+        "retrieval_miss",
+        "answer_drift",
+        "low_faithfulness"
+      ],
+      "token_f1": 0.0,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "g02",
+      "question": "What is the main benefit of EMVCo tokenisation for merchants and issuers?",
+      "reasons": [
+        "retrieval_miss",
+        "answer_drift",
+        "low_faithfulness"
+      ],
+      "token_f1": 0.0,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "g03",
+      "question": "What problem does tokenisation solve according to the PCI tokenisation guidelines?",
+      "reasons": [
+        "retrieval_miss",
+        "answer_drift",
+        "low_faithfulness"
+      ],
+      "token_f1": 0.0,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "g04",
+      "question": "What does the PCI tokenisation product security document require of token service providers?",
+      "reasons": [
+        "retrieval_miss",
+        "answer_drift",
+        "low_faithfulness"
+      ],
+      "token_f1": 0.0,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "g05",
+      "question": "What were the main card fraud trends reported by the ECB?",
+      "reasons": [
+        "retrieval_miss",
+        "answer_drift",
+        "low_faithfulness"
+      ],
+      "token_f1": 0.0,
+      "recall_at_k": 0.0
+    }
+  ],
+  "automatic": {
+    "count": 3,
+    "summary": {
+      "count": 3,
+      "recall_at_k": 0.6667,
+      "mrr": 0.6667,
+      "faithfulness": 1.0,
+      "refusal_rate": 0.0
+    },
+    "rows": [
+      {
+        "id": "synth_0",
+        "question": "What does the document say about Example Problem Statement?",
+        "recall_at_k": 0.0,
+        "reciprocal_rank": 0.0,
+        "faithfulness_score": 1,
+        "faithful": false,
+        "refused": false
+      },
+      {
+        "id": "synth_1",
+        "question": "What does the document say about The Context Diagram?",
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "faithfulness_score": 1,
+        "faithful": false,
+        "refused": false
+      },
+      {
+        "id": "synth_2",
+        "question": "What does the document say about Purpose, Advantage, Measurement?",
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "faithfulness_score": 1,
+        "faithful": false,
+        "refused": false
+      }
+    ]
+  }
+}

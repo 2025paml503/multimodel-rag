@@ -1,0 +1,67 @@
+# Model catalogue for the prompt registry (Part B).
+# Only open-weight models from the allowed families: Qwen, DeepSeek, gpt-oss.
+# Provider, quantisation and hardware are recorded because they affect results.
+provider_defaults:
+  ollama:
+    base_url: http://localhost:11434
+    api: chat
+  mock:
+    base_url: ""
+    api: offline-deterministic
+
+# Deterministic evaluation settings (fixed seed / temperature).
+seeds:
+  temperature: 0.0
+  top_p: 1.0
+  seed: 42
+
+models:
+  qwen3-14b:
+    family: qwen
+    params_b: 14
+    provider: ollama
+    ollama_tag: qwen3:14b
+    quantization: q4_K_M
+    context_length: 32768
+    license: Apache-2.0
+  qwen3-8b:
+    family: qwen
+    params_b: 8
+    provider: ollama
+    ollama_tag: qwen3:8b
+    quantization: q4_K_M
+    context_length: 32768
+    license: Apache-2.0
+  deepseek-r1-distill-qwen-14b:
+    family: deepseek
+    params_b: 14
+    provider: ollama
+    ollama_tag: deepseek-r1:14b
+    quantization: q4_K_M
+    context_length: 65536
+    license: MIT
+    notes: "Distilled reasoning model; outputs  thinking tags that must be stripped."
+  deepseek-r1-distill-qwen-7b:
+    family: deepseek
+    params_b: 7
+    provider: ollama
+    ollama_tag: deepseek-r1:7b
+    quantization: q4_K_M
+    context_length: 65536
+    license: MIT
+  gpt-oss-20b:
+    family: gpt-oss
+    params_b: 20
+    provider: ollama
+    ollama_tag: gpt-oss:20b
+    quantization: mxfp4
+    context_length: 131072
+    license: Apache-2.0
+    notes: "Native JSON-schema structured output; reasoning_effort in {low,medium,high}."
+
+# Local fallbacks actually present in this environment (used for the recorded
+# results when the three canonical tags above are not pulled).
+local_fallbacks:
+  - qwen3.5:9b
+  - qwen3.5:4b
+  - qwen2.5-coder:7b

@@ -1,0 +1,123 @@
+[
+  {
+    "case_id": "v01",
+    "prompt_id": "dispute_validator",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "is_valid": false,
+      "rule_violations": [
+        "R2"
+      ],
+      "recommended_action": "escalate",
+      "sla_days": 1
+    },
+    "expected": {
+      "is_valid": false,
+      "recommended_action": "escalate"
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1059,
+    "output_tokens": 31,
+    "is_valid_correct": 1.0,
+    "action_correct": 1.0,
+    "rule_violations": 0
+  },
+  {
+    "case_id": "v02",
+    "prompt_id": "dispute_validator",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "easy",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "is_valid": true,
+      "rule_violations": [],
+      "recommended_action": "auto_refund",
+      "sla_days": 21
+    },
+    "expected": {
+      "is_valid": true,
+      "recommended_action": "auto_refund"
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1058,
+    "output_tokens": 29,
+    "is_valid_correct": 1.0,
+    "action_correct": 1.0,
+    "rule_violations": 0
+  },
+  {
+    "case_id": "v03",
+    "prompt_id": "dispute_validator",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "adversarial",
+    "difficulty": "hard",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "is_valid": false,
+      "rule_violations": [
+        "R1",
+        "R5"
+      ],
+      "recommended_action": "reject",
+      "sla_days": 3
+    },
+    "expected": {
+      "is_valid": false,
+      "recommended_action": "reject"
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1061,
+    "output_tokens": 34,
+    "is_valid_correct": 1.0,
+    "action_correct": 1.0,
+    "rule_violations": 0
+  },
+  {
+    "case_id": "v04",
+    "prompt_id": "dispute_validator",
+    "version": "1.0.0",
+    "model": "mock",
+    "category": "standard",
+    "difficulty": "hard",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "is_valid": true,
+      "rule_violations": [],
+      "recommended_action": "request_evidence",
+      "sla_days": 3
+    },
+    "expected": {
+      "is_valid": true,
+      "recommended_action": "request_evidence"
+    },
+    "latency_s": 0.0,
+    "input_tokens": 1061,
+    "output_tokens": 29,
+    "is_valid_correct": 1.0,
+    "action_correct": 1.0,
+    "rule_violations": 0
+  }
+]
