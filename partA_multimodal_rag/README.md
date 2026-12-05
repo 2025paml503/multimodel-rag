@@ -54,6 +54,28 @@ Environment overrides (optional): `MMRAG_OLLAMA_URL`, `MMRAG_EMBED_MODEL`,
 > (`embeddinggemma:latest`) without editing `index.py`. The FAISS index is
 > 768-dimensional, so this is consistent.
 
+### Rebuilding the index (`build_index.py`)
+
+`build_index.py` repoints the frozen `index.py` at an installed embedder (so
+`index.py` itself is never edited) and rebuilds the artefacts. It is
+**incremental by default**: chunks already present in `index/chunks.jsonl`
+(by `chunk_id`) are skipped, only new chunks are embedded, and their vectors are
+appended to `index/faiss.index`. BM25 is rebuilt over all chunks (it needs no
+embeddings), so re-running is cheap and safe.
+
+```bash
+python build_index.py                    # incremental: embed only missing chunks
+python build_index.py --limit 500        # index only the first 500 elements
+python build_index.py --max-chunks 2000  # cap the number of chunks embedded
+python build_index.py --rebuild          # force a full rebuild (ignore existing index)
+MMRAG_EMBED_MODEL=nomic-embed-text:latest python build_index.py   # different embedder
+MMRAG_INDEX_DIR=index_test python build_index.py --limit 500      # scratch dir
+```
+
+Typical workflow: run a small `--limit` to get a fast partial index, then re-run
+with a larger `--limit` (or no flag) to top it up — already-embedded chunks are
+skipped, so only the delta is embedded.
+
 ## Pipeline
 
 Ingestion (pre-existing): `corpus → ingest.py → elements.jsonl → index.py →
