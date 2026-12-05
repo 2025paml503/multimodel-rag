@@ -1,0 +1,205 @@
+[
+  {
+    "case_id": "e01",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "txn_ref": "TXN-9A1B2C",
+      "amount": 4999.5,
+      "currency": "INR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M1002003",
+        "card_last4": "4821",
+        "network": "visa"
+      },
+      "summary": "Customer disputes an online card-not-present purchase they did not authorise."
+    },
+    "expected": {
+      "txn_ref": "TXN-9A1B2C",
+      "amount": 4999.5,
+      "currency": "INR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M1002003",
+        "card_last4": "4821",
+        "network": "visa"
+      }
+    },
+    "latency_s": 83.343,
+    "input_tokens": 1674,
+    "output_tokens": 119,
+    "exact_match": 1.0,
+    "token_f1": 1.0
+  },
+  {
+    "case_id": "e02",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "txn_ref": "TXN-ATMD56",
+      "amount": 10000.0,
+      "currency": "INR",
+      "channel": "atm",
+      "party": {
+        "merchant_id": "M778899",
+        "card_last4": "0033",
+        "network": "mastercard"
+      },
+      "summary": "Customer disputes an ATM cash withdrawal."
+    },
+    "expected": {
+      "txn_ref": "TXN-ATMD56",
+      "amount": 10000.0,
+      "currency": "INR",
+      "channel": "atm",
+      "party": {
+        "merchant_id": "M778899",
+        "card_last4": "0033",
+        "network": "mastercard"
+      }
+    },
+    "latency_s": 39.256,
+    "input_tokens": 1672,
+    "output_tokens": 110,
+    "exact_match": 1.0,
+    "token_f1": 1.0
+  },
+  {
+    "case_id": "e03",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "txn_ref": "TXN-DUP001",
+      "amount": 275.0,
+      "currency": "GBP",
+      "channel": "ecommerce",
+      "party": {
+        "merchant_id": "M445566",
+        "card_last4": "9911",
+        "network": "amex"
+      },
+      "summary": "Customer disputes a double charge on an ecommerce transaction."
+    },
+    "expected": {
+      "txn_ref": "TXN-DUP001",
+      "amount": 275.0,
+      "currency": "GBP",
+      "channel": "ecommerce",
+      "party": {
+        "merchant_id": "M445566",
+        "card_last4": "9911",
+        "network": "amex"
+      }
+    },
+    "latency_s": 38.887,
+    "input_tokens": 1669,
+    "output_tokens": 110,
+    "exact_match": 1.0,
+    "token_f1": 1.0
+  },
+  {
+    "case_id": "e04",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "edge",
+    "difficulty": "hard",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "txn_ref": "TXN-INVALID",
+      "amount": 100.0,
+      "currency": "USD",
+      "channel": "card_present",
+      "party": {
+        "merchant_id": "M112233",
+        "card_last4": "2200",
+        "network": "visa"
+      },
+      "summary": "Customer disputes a card-present purchase of 100 USD at merchant M112233."
+    },
+    "expected": {
+      "amount": 100.0,
+      "currency": "USD",
+      "party": {
+        "merchant_id": "M112233",
+        "card_last4": "2200",
+        "network": "visa"
+      }
+    },
+    "latency_s": 33.241,
+    "input_tokens": 1660,
+    "output_tokens": 78,
+    "exact_match": 1.0,
+    "token_f1": 1.0
+  },
+  {
+    "case_id": "e05",
+    "prompt_id": "dispute_extractor",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "txn_ref": "TXN-FRD789",
+      "amount": 1200.0,
+      "currency": "EUR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M909090",
+        "card_last4": "5511",
+        "network": "mastercard"
+      },
+      "summary": "Customer disputes a card-not-present EUR charge they consider fraudulent."
+    },
+    "expected": {
+      "txn_ref": "TXN-FRD789",
+      "amount": 1200.0,
+      "currency": "EUR",
+      "channel": "card_not_present",
+      "party": {
+        "merchant_id": "M909090",
+        "card_last4": "5511",
+        "network": "mastercard"
+      }
+    },
+    "latency_s": 39.701,
+    "input_tokens": 1674,
+    "output_tokens": 114,
+    "exact_match": 1.0,
+    "token_f1": 1.0
+  }
+]

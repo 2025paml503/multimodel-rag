@@ -86,6 +86,7 @@ def extraction_scores(predicted: dict, gold: dict, numeric_fields: set | None = 
 
 
 def macro_f1(y_true: list, y_pred: list, labels: list | None = None) -> float:
+    y_pred = [p if p is not None else "__invalid__" for p in y_pred]
     labels = labels or sorted({*y_true, *y_pred})
     f1s = []
     for label in labels:

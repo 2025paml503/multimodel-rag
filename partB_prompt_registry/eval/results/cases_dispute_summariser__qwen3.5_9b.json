@@ -1,0 +1,99 @@
+[
+  {
+    "case_id": "s01",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-9A1B2C (fraud, P1)",
+      "narrative": "A card-not-present transaction on TXN-9A1B2C was reported as unauthorised. It was classified as fraud and rated P1, and the case is being escalated for specialist handling.",
+      "next_steps": [
+        "Notify the fraud command team",
+        "Freeze the affected card",
+        "Request the transaction log from the acquirer"
+      ],
+      "customer_facing": "We have received your report about TXN-9A1B2C. Our specialist team is reviewing it and will contact you within one working day."
+    },
+    "expected": {
+      "keywords": [
+        "escalat",
+        "fraud command"
+      ]
+    },
+    "latency_s": 67.118,
+    "input_tokens": 1108,
+    "output_tokens": 158,
+    "rubric": 0.65
+  },
+  {
+    "case_id": "s02",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "easy",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-DUP001 (processing error, P4)",
+      "narrative": "A transaction on TXN-DUP001 was classified as a processing error and rated P4. The system has determined that an automatic refund is the appropriate resolution action.",
+      "next_steps": [
+        "Process the automatic refund for the cardholder",
+        "Update the case status to resolved",
+        "Send the confirmation email to the cardholder"
+      ],
+      "customer_facing": "We have reviewed your dispute regarding transaction TXN-DUP001. We are issuing a full refund for this amount immediately. You will see the funds returned to your account within a few business days."
+    },
+    "expected": {
+      "keywords": [
+        "refund"
+      ]
+    },
+    "latency_s": 47.622,
+    "input_tokens": 1109,
+    "output_tokens": 163,
+    "rubric": 1.0
+  },
+  {
+    "case_id": "s03",
+    "prompt_id": "dispute_summariser",
+    "version": "1.0.0",
+    "model": "qwen3.5:9b",
+    "category": "standard",
+    "difficulty": "medium",
+    "input_valid": true,
+    "output_first_pass_valid": true,
+    "output_after_repair_valid": true,
+    "repaired": false,
+    "error": "",
+    "prediction": {
+      "title": "Resolution report for TXN-REJ001",
+      "narrative": "The dispute on TXN-REJ001 was assessed against the chargeback window and found to be outside the eligible period, so it is rejected.",
+      "next_steps": [
+        "Send the rejection notice to the cardholder",
+        "Close the case"
+      ],
+      "customer_facing": "Your dispute for this transaction falls outside the eligible window."
+    },
+    "expected": {
+      "keywords": [
+        "outside",
+        "window"
+      ]
+    },
+    "latency_s": 40.126,
+    "input_tokens": 1107,
+    "output_tokens": 110,
+    "rubric": 1.0
+  }
+]

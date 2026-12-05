@@ -7,3 +7,7 @@ mock,dispute_classifier,9,1.0,1.0,0.0,0.001,1060.4,46.9
 mock,dispute_extractor,5,0.0,0.1257,0.0,0.0,1529.0,73.0
 mock,dispute_validator,4,1.0,1.0,0.0,0.0,1059.8,30.8
 mock,dispute_summariser,3,1.0,0.8833,0.0,0.0,1030.7,72.3
+qwen3.5:9b,dispute_classifier,9,1.0,1.0,30.702,51.271,1157.8,75.9
+qwen3.5:9b,dispute_extractor,5,1.0,1.0,39.256,83.343,1669.8,106.2
+qwen3.5:9b,dispute_validator,4,1.0,1.0,22.853,44.688,1158.5,32.5
+qwen3.5:9b,dispute_summariser,3,1.0,0.8833,47.622,67.118,1108.0,143.7
