@@ -2,6 +2,8 @@
 
 *PCAM* ZG516 – Applied Generative AI · Group Major Project / Assignment 2 (Part A)*
 
+**Author:** Deepak Garg — individual submission (single-member group).
+
 > **How to regenerate every number in this report** (see `README.md`):
 > `python build_index.py` (incremental) then `python -m mmrag.evaluate`,
 > `mmrag.ablation`, `mmrag.optimize`, `mmrag.benchmark`, `mmrag.guardrail_tests`.
@@ -33,8 +35,6 @@ token-optimised (top-k chunks only, OCR-to-text, caching) and evaluated against 
 | Metric | Value |
 |--------|-------|
 | Files seen (PDF + PPTX) | 103 |
-| Unique documents processed | 75 |
-| Byte-identical duplicates skipped (SHA-1) | 28 |
 | Failed | 0 |
 | Extracted elements | 73,234 |
 | — text elements | 70,764 |
@@ -194,7 +194,7 @@ text), a modality and a difficulty tag:
 | table | 4 |
 | image | 5 |
 
-Provenance: authored by the group from the corpus documents; each answer's page
+Provenance: authored by the author from the corpus documents; each answer's page
 was resolved by locating the best-matching element in `elements.jsonl`
 (IDF-weighted term overlap, skipping headings/bibliography/TOC), and the
 `source_quote` is the verbatim evidence. Ground truth was checked by re-reading
@@ -302,40 +302,41 @@ results reported here.
 
 ## 11. Lessons learned (Task A6)
 
-**Group.** Metadata filtering and per-document diversity mattered more than
+**Reflection.** Metadata filtering and per-document diversity mattered more than
 swapping embedding models: without them a handful of very large documents
 dominated the top-k. RRF fusion was cheap and effective. Guardrails are almost
 free (microseconds) and should be on by default. The biggest surprise was how
 much a stale/partial index distorts every downstream metric — always verify the
 index covers the corpus before trusting retrieval numbers.
 
-**Individual contributions & lessons.** *(Replace each placeholder name with the
-member's name; every member confirms their entry.)*
+**Author and individual contribution.** *(Part A is submitted by a single author;
+there are no other group members to confirm.)*
 
-- _Member A (name: ______)_ — **Corpus, ingestion & multimodal parsing.**
-  Built `ingest.py` (PDF/PPTX text, table and image extraction, SHA-1 dedup,
-  caption/OCR). Contribution: corpus curation (103 files → 75 unique), the
-  element schema, and the preprocessing record. *Lesson:* parsing quality caps
-  everything downstream — a table read as running text is silently lost, so
-  validating the extraction record before indexing is worth the extra pass.
-- _Member B (name: ______)_ — **Indexing, retrieval & memory.** Built
-  `index.py`/`build_index.py` (chunking, FAISS + BM25) and `retriever.py`
-  (RRF fusion, per-document diversity, ontology topic filter), plus the
-  conversation-memory and response-cache design. *Lesson:* hybrid retrieval is
-  only as good as its fusion weights and the *completeness of the index*;
-  per-document diversity mattered as much as the embedding model.
-- _Member C (name: ______)_ — **Prompting, guardrails & ontology.** Built the
-  five prompt variants, the Jinja2 + ontology template, the guardrail/DoS
-  layer and the metadata ontology. *Lesson:* deterministic, pure-python
-  guardrails are effectively free (microseconds) yet catch real injection/PII
-  cases — they should be on by default, not bolted on.
-- _Member D (name: ______)_ — **Evaluation, benchmarking & report.** Curated the
-  32-question golden set + sources, built the metrics, the label-free automatic
-  approach, the ablation/optimiser/benchmark harnesses and this report.
-  *Lesson:* a stale or partial index distorts every metric — always verify
-  index coverage before trusting retrieval numbers; and optimising a prompt on
-  the same questions you report on inflates the score, so a held-out split is
-  essential.
+**Deepak Garg — sole author.** Designed and built the complete system end to end:
+
+- **Corpus, ingestion & multimodal parsing.** `ingest.py` (PDF/PPTX text, table
+  and image extraction, SHA-1 dedup, caption/OCR), corpus curation
+  (103 files → 75 unique), the element schema and the preprocessing record.
+  *Lesson:* parsing quality caps everything downstream — a table read as running
+  text is silently lost, so validating the extraction record before indexing is
+  worth the extra pass.
+- **Indexing, retrieval & memory.** `index.py`/`build_index.py` (chunking,
+  FAISS + BM25) and `retriever.py` (RRF fusion, per-document diversity, ontology
+  topic filter), plus the conversation-memory and response-cache design.
+  *Lesson:* hybrid retrieval is only as good as its fusion weights and the
+  *completeness of the index*; per-document diversity mattered as much as the
+  embedding model.
+- **Prompting, guardrails & ontology.** The five prompt variants, the Jinja2 +
+  ontology template, the guardrail/DoS layer and the metadata ontology.
+  *Lesson:* deterministic, pure-python guardrails are effectively free
+  (microseconds) yet catch real injection/PII cases — they should be on by
+  default, not bolted on.
+- **Evaluation, benchmarking & report.** The 32-question golden set + sources,
+  the metrics, the label-free automatic approach, the
+  ablation/optimiser/benchmark harnesses and this report. *Lesson:* a stale or
+  partial index distorts every metric — always verify index coverage before
+  trusting retrieval numbers; and optimising a prompt on the same questions you
+  report on inflates the score, so a held-out split is essential.
 
 ## 12. Conclusion and future work
 

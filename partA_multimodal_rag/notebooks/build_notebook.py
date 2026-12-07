@@ -30,6 +30,8 @@ cells = [
 
 *PCAM ZG516 - Applied Generative AI - Group Major Project / Assignment 2 (Part A).*
 
+**Author:** Deepak Garg (individual submission).
+
 This notebook is the executable demonstration (Experiment **E10**) of the
 retrieval system in `src/mmrag/`. It reads the **committed** index artefacts
 (`index/elements.jsonl`, `index/chunks.jsonl`, `index/faiss.index`, `index/bm25.pkl`)

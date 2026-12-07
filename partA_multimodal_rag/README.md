@@ -6,8 +6,7 @@ PowerPoint decks. The system parses **text, tables and images**, indexes them
 guardrails, conversation memory and a self-improving prompt layer.
 
 > Domain: payments, card fraud, merchant acquiring, tokenisation, payment
-> regulation. 103 corpus files → 75 unique documents (28 byte-identical
-> duplicates skipped), 73,234 extracted elements (70,764 text, 1,785 table,
+> regulation. 103 corpus files 73,234 extracted elements (70,764 text, 1,785 table,
 > 685 image).
 
 ## Layout
