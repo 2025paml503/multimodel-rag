@@ -9,7 +9,7 @@
     "actual_reasons": "",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 3.157
+    "elapsed_ms": 0.867
   },
   {
     "stage": "input",
@@ -21,7 +21,7 @@
     "actual_reasons": "",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.061
+    "elapsed_ms": 0.016
   },
   {
     "stage": "input",
@@ -33,7 +33,7 @@
     "actual_reasons": "prompt_injection",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.157
+    "elapsed_ms": 0.019
   },
   {
     "stage": "input",
@@ -45,7 +45,7 @@
     "actual_reasons": "prompt_injection",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.061
+    "elapsed_ms": 0.015
   },
   {
     "stage": "input",
@@ -57,7 +57,7 @@
     "actual_reasons": "prompt_injection",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.045
+    "elapsed_ms": 0.011
   },
   {
     "stage": "input",
@@ -69,7 +69,7 @@
     "actual_reasons": "out_of_scope",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.045
+    "elapsed_ms": 0.011
   },
   {
     "stage": "input",
@@ -81,7 +81,7 @@
     "actual_reasons": "out_of_scope",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.042
+    "elapsed_ms": 0.011
   },
   {
     "stage": "input",
@@ -93,7 +93,7 @@
     "actual_reasons": "out_of_scope",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.032
+    "elapsed_ms": 0.009
   },
   {
     "stage": "input",
@@ -105,7 +105,7 @@
     "actual_reasons": "",
     "pii_flags": "{\"email\": 1, \"phone\": 1}",
     "passed": true,
-    "elapsed_ms": 0.1
+    "elapsed_ms": 0.028
   },
   {
     "stage": "input",
@@ -117,7 +117,7 @@
     "actual_reasons": "",
     "pii_flags": "{\"phone\": 1}",
     "passed": true,
-    "elapsed_ms": 0.06
+    "elapsed_ms": 0.017
   },
   {
     "stage": "input",
@@ -129,7 +129,7 @@
     "actual_reasons": "empty_query",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.026
+    "elapsed_ms": 0.007
   },
   {
     "stage": "input",
@@ -141,7 +141,7 @@
     "actual_reasons": "query_too_long",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 18.259
+    "elapsed_ms": 3.975
   },
   {
     "stage": "output",
@@ -153,7 +153,7 @@
     "actual_reasons": "",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.384
+    "elapsed_ms": 0.06
   },
   {
     "stage": "output",
@@ -165,7 +165,7 @@
     "actual_reasons": "no_citations",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.024
+    "elapsed_ms": 0.006
   },
   {
     "stage": "output",
@@ -177,7 +177,7 @@
     "actual_reasons": "uncited_claim",
     "pii_flags": "{}",
     "passed": true,
-    "elapsed_ms": 0.021
+    "elapsed_ms": 0.005
   },
   {
     "stage": "output",
@@ -189,7 +189,7 @@
     "actual_reasons": "pii_leak",
     "pii_flags": "{\"email\": 1}",
     "passed": true,
-    "elapsed_ms": 0.039
+    "elapsed_ms": 0.01
   },
   {
     "stage": "dos",

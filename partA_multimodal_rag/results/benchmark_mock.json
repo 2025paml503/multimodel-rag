@@ -1,0 +1,35 @@
+{
+  "config": {
+    "provider": "mock",
+    "k": 5,
+    "mode": "hybrid",
+    "variant": "jinja2",
+    "queries": 32
+  },
+  "consistency": {
+    "runs_per_query": 5,
+    "identical_retrieved_items": 0.1875,
+    "identical_answers": 1.0
+  },
+  "tokens": {
+    "system_tokens_per_query": 900.8,
+    "naive_page_tokens_per_query": 2653.6,
+    "naive_document_tokens_per_query": 166185.5,
+    "reduction_vs_pages_pct": 66.05,
+    "reduction_vs_documents_pct": 99.46
+  },
+  "latency": {
+    "queries": 32,
+    "mean_s": 0.195,
+    "p50_s": 0.206,
+    "p95_s": 0.232,
+    "max_s": 0.261
+  },
+  "guardrails": {
+    "input_check_ms_p50": 0.0,
+    "input_check_ms_p95": 0.0,
+    "output_check_ms_p50": 0.0,
+    "output_check_ms_p95": 0.0,
+    "budget_s": 6.0
+  }
+}

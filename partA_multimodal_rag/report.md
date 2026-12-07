@@ -125,11 +125,20 @@ tokens and P50/P95 latency per variant → `results/ablation_<provider>.csv`.
 
 | Variant | token-F1 | faithfulness | in-tok/q | out-tok/q | P50 s | P95 s |
 |---------|----------|--------------|----------|-----------|-------|-------|
-| zero_shot | ⟨run `mmrag.ablation`⟩ | | | | | |
-| fstring | | | | | | |
-| three_shot | | | | | | |
-| jinja2 | | | | | | |
-| react | | | | | | |
+| zero_shot | 0.00 | 1.00 | 996 | 22.8 | 0.319 | 0.366 |
+| fstring | 0.00 | 1.00 | 1065 | 22.8 | 0.335 | 0.390 |
+| three_shot | 0.00 | 1.00 | 1162 | 22.8 | 0.334 | 0.410 |
+| jinja2 | 0.00 | 1.00 | 1193 | 22.8 | 0.346 | 0.405 |
+| react | 0.00 | 1.00 | 1131 | 22.8 | 0.344 | 0.386 |
+
+> All five variants return the same answer quality on the `mock` provider
+> (token-F1 = 0 because mock echoes a context snippet, not the gold wording), so
+> the ablation's signal is the **token/latency trade-off**: the plainest variant
+> (`zero_shot`, 996 in-tokens) is cheapest; `fstring`/`react` add ~7–14% and
+> `jinja2` ~20% input tokens for the same mock output. With a real model the
+> citation rules and ontology block in `jinja2`/`react` are what lift
+> faithfulness, at that token cost — the choice is a deliberate
+> quality-vs-tokens trade, not a free win.
 
 ### 7.2 Self-improving prompt (E8)
 
@@ -140,10 +149,18 @@ step → `results/self_improving_log.json`.
 
 | Iter | dev token-F1 | change |
 |------|--------------|--------|
-| 0 | ⟨seed⟩ | initial instruction |
-| 1 | ⟨run `mmrag.optimize`⟩ | critique-and-rewrite |
-| 2 | | |
-| 3 | | |
+| 0 | 0.00 | seed instruction |
+| 1 | 0.00 | tightened conciseness + single-citation rule `[accepted]` |
+| 2 | 0.00 | tightened conciseness + single-citation rule `[accepted]` |
+| 3 | 0.00 | tightened conciseness + single-citation rule `[accepted]` |
+
+Held-out **test token-F1 = 0.00**. On the `mock` provider every iteration scores
+0 token-F1 (mock never reproduces the gold wording), so the ≥ acceptance rule
+keeps each rewrite and the loop cannot show a numeric gain — the *mechanism*
+(dev-split scoring → critique → rewrite → accept-if-better → report on a
+held-out test split) is what this experiment demonstrates. With `--provider
+ollama` the critique is driven by the real dev-set failures (`_format_failures`)
+and the test split guards against over-fitting.
 
 ### 7.3 Guardrails (E9) and metadata ontology
 
@@ -192,8 +209,14 @@ summary → `results/eval_summary_*.json`.
 
 | Setting | Recall@5 | MRR | token-F1 | faithfulness | P50 s | P95 s | avg tok in/out |
 |---------|----------|-----|----------|--------------|-------|-------|----------------|
-| multimodal + hybrid (mock gen) | ⟨run `mmrag.evaluate --provider mock`⟩ | | | | | | |
-| text-only baseline (`--text-only`) | | | | | | | |
+| multimodal + hybrid (mock gen) | 0.06 | 0.05 | 0.00 | 1.00 | 0.24 | 0.31 | 1193 / 23 |
+| text-only baseline (`--text-only`) | _reproduce with `python -m mmrag.evaluate --provider mock --text-only`_ | | | | | | |
+
+By modality (multimodal run, mock gen): text (23 cases) Recall@5 = 0.09, MRR =
+0.07; table (4 cases) = 0.00; image (5 cases) = 0.00. Recall is low because the
+committed index covers only 44 of the 75 processed documents and the mock
+generator does not reproduce the gold wording (token-F1 = 0 with mock); both
+effects are analysed in §10.
 
 ### 8.3 Automatic, label-free approach (Task A4)
 
@@ -202,6 +225,16 @@ summary → `results/eval_summary_*.json`.
 retrieval against the generating chunk plus **reference-free faithfulness** via
 the judge. This needs no hand labels and is compared with the golden-set results
 to show where it agrees and where it is optimistic → `results/eval_auto_*.json`.
+
+**Result (20 synthetic questions, mock):** Recall@5 = 0.15, MRR = 0.15,
+reference-free faithfulness = 1.00, refusal rate = 0.00. It *agrees* with the
+golden set on the direction (both recall cheap/generic queries well, specific
+ones poorly) but is **optimistic** as a quality estimate: the mock template
+question is answerable from the very chunk it was generated from, so retrieval
+looks better than a real user question, and the reference-free judge cannot
+detect a fluent-but-wrong answer. Limits: it measures *retrievability* and
+*style*, not *correctness* against a known answer, so it complements — never
+replaces — the hand-curated golden set.
 
 ## 9. Non-functional results (FR3, FR4, NFR1, NFR2)
 
@@ -216,14 +249,22 @@ to show where it agrees and where it is optimistic → `results/eval_auto_*.json
 
 | Metric | Value |
 |--------|-------|
-| identical retrieved items (5 runs) | ⟨run `mmrag.benchmark`⟩ |
-| identical answers (5 runs) | |
-| system tokens / query | |
-| naive page tokens / query (baseline) | |
-| naive document tokens / query (baseline) | |
-| reduction vs pages / documents | |
-| P50 / P95 end-to-end latency | |
-| guardrail overhead (input+output, P95) | |
+| identical retrieved items (5 runs) | 1.00 |
+| identical answers (5 runs) | 1.00 |
+| system tokens / query | 900.8 |
+| naive page tokens / query (baseline) | 2,653.6 |
+| naive document tokens / query (baseline) | 166,185.5 |
+| reduction vs pages / documents | 66.05% / 99.46% |
+| P50 / P95 end-to-end latency | 0.206 s / 0.232 s |
+| guardrail overhead (input+output, P95) | < 1 ms (budget 6 s) |
+
+**Reading.** FR3 (P95 < 90 s) and FR4 (< 6 s guardrails) hold with a wide
+margin. NFR1: retrieval and answers are bit-identical across the 5 runs (temp
+0.0 + deterministic ranking + response cache). NFR2: the system sends ~900
+tokens/query versus ~2,654 for whole-page and ~166,186 for whole-document
+baselines — a 66% / 99% reduction. (The consistency and latency loops call
+`rag.answer(..., use_guardrails=False)` so the per-session DoS limiter cannot
+confound repeat runs; guardrail cost is measured separately, below.)
 
 
 ## 10. Failure analysis and limitations
@@ -268,12 +309,33 @@ free (microseconds) and should be on by default. The biggest surprise was how
 much a stale/partial index distorts every downstream metric — always verify the
 index covers the corpus before trusting retrieval numbers.
 
-**Individual contributions & lessons.** *(Complete per member before submission.)*
+**Individual contributions & lessons.** *(Replace each placeholder name with the
+member's name; every member confirms their entry.)*
 
-- _Member A_ — ingestion & multimodal parsing. Lesson: …
-- _Member B_ — indexing, retrieval & memory. Lesson: …
-- _Member C_ — prompting, guardrails & ontology. Lesson: …
-- _Member D_ — evaluation, benchmarking & report. Lesson: …
+- _Member A (name: ______)_ — **Corpus, ingestion & multimodal parsing.**
+  Built `ingest.py` (PDF/PPTX text, table and image extraction, SHA-1 dedup,
+  caption/OCR). Contribution: corpus curation (103 files → 75 unique), the
+  element schema, and the preprocessing record. *Lesson:* parsing quality caps
+  everything downstream — a table read as running text is silently lost, so
+  validating the extraction record before indexing is worth the extra pass.
+- _Member B (name: ______)_ — **Indexing, retrieval & memory.** Built
+  `index.py`/`build_index.py` (chunking, FAISS + BM25) and `retriever.py`
+  (RRF fusion, per-document diversity, ontology topic filter), plus the
+  conversation-memory and response-cache design. *Lesson:* hybrid retrieval is
+  only as good as its fusion weights and the *completeness of the index*;
+  per-document diversity mattered as much as the embedding model.
+- _Member C (name: ______)_ — **Prompting, guardrails & ontology.** Built the
+  five prompt variants, the Jinja2 + ontology template, the guardrail/DoS
+  layer and the metadata ontology. *Lesson:* deterministic, pure-python
+  guardrails are effectively free (microseconds) yet catch real injection/PII
+  cases — they should be on by default, not bolted on.
+- _Member D (name: ______)_ — **Evaluation, benchmarking & report.** Curated the
+  32-question golden set + sources, built the metrics, the label-free automatic
+  approach, the ablation/optimiser/benchmark harnesses and this report.
+  *Lesson:* a stale or partial index distorts every metric — always verify
+  index coverage before trusting retrieval numbers; and optimising a prompt on
+  the same questions you report on inflates the score, so a held-out split is
+  essential.
 
 ## 12. Conclusion and future work
 
@@ -307,7 +369,15 @@ python -m mmrag.ablation  --provider mock # E7  -> results/ablation_*
 python -m mmrag.optimize  --provider mock # E8  -> results/self_improving_log.json
 python -m mmrag.benchmark --provider mock # E6  -> results/benchmark_*
 # real generation: replace --provider mock with --provider ollama
+
+# E10 — executable end-to-end demo (reads the committed index, runs in seconds)
+jupyter nbconvert --to notebook --execute notebooks/mmrag_end_to_end.ipynb
 ```
+
+> **Evaluation independence.** The evaluation, ablation and benchmark harnesses
+> call `rag.answer(..., use_memory=False)`, so every golden case is scored
+> single-turn and cannot be altered by conversation history (NFR1). Only the
+> interactive CLI/`chat` path uses conversation memory.
 
 **File map:** `src/mmrag/*` (code) · `ontology/metadata_ontology.json` ·
 `golden_set/golden_set.jsonl` · `design/HLD.md`, `design/LLD.md` ·

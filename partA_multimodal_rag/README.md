@@ -30,6 +30,9 @@ partA_multimodal_rag/
 │   ├── rag.py        metrics.py  evaluate.py
 │   ├── optimize.py   ablation.py  benchmark.py
 │   └── cli.py
+├── notebooks/
+│   ├── build_notebook.py       # regenerates the demo notebook
+│   └── mmrag_end_to_end.ipynb  # E10 executable demo (reads the committed index)
 ├── design/HLD.md   design/LLD.md
 └── results/                    # evaluation outputs (created at run time)
 ```

@@ -54,8 +54,14 @@ def answer(query: str, session_id: str = "default", variant: str = config.DEFAUL
            top_k: int = config.DEFAULT_TOP_K, mode: str = config.DEFAULT_MODE,
            provider: str | None = None, multimodal: bool = True,
            use_guardrails: bool = True, use_cache: bool = True,
-           model: str | None = None) -> dict:
-    """Answer *query* end-to-end and return a structured, fully-auditable result."""
+           use_memory: bool = True, model: str | None = None) -> dict:
+    """Answer *query* end-to-end and return a structured, fully-auditable result.
+
+    ``use_memory=False`` makes the call single-turn: the query is *not* resolved
+    against conversation history. Evaluation, ablation and benchmarking set this
+    so every case is independent and reproducible (a shared session must never
+    let one golden case change how the next one is retrieved, NFR1).
+    """
     t0 = time.perf_counter()
     timing: dict[str, float] = {}
 
@@ -68,8 +74,8 @@ def answer(query: str, session_id: str = "default", variant: str = config.DEFAUL
         reasons = dos.reasons + guard.reasons
         return _refusal(query, reasons, timing, t0, guard=guard.to_dict(), dos=dos.to_dict())
 
-    # 2. Memory / follow-up resolution
-    resolved = _MEMORY.resolve(query, session_id)
+    # 2. Memory / follow-up resolution (skipped for single-turn evaluation)
+    resolved = _MEMORY.resolve(query, session_id) if use_memory else query
 
     # 3. Cache
     response_cache = _cache()

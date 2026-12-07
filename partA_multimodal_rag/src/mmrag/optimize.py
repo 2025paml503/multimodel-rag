@@ -109,10 +109,13 @@ def main():
     parser.add_argument("--iterations", type=int, default=3)
     parser.add_argument("--k", type=int, default=config.DEFAULT_TOP_K)
     parser.add_argument("--mode", default=config.DEFAULT_MODE, choices=["dense", "bm25", "hybrid"])
+    parser.add_argument("--dev-size", type=int, default=15, help="Development-split size")
+    parser.add_argument("--test-size", type=int, default=15, help="Held-out test-split size")
     parser.add_argument("--out")
     args = parser.parse_args()
 
-    result = optimize(args.provider, args.iterations, args.k, args.mode)
+    result = optimize(args.provider, args.iterations, args.k, args.mode,
+                      args.dev_size, args.test_size)
     out_dir = Path(args.out) if args.out else config.ensure_dirs()
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "self_improving_log.json"

@@ -111,9 +111,12 @@ Quantisation/provider/hardware are recorded in `models/config.yaml`. Schema
 validity is reported **first-pass and after repair** separately; repair =
 fence/think-tag stripping + trailing-comma fix.
 
-**Results (per prompt × model).** The deterministic `mock` run is shown below
-because it is fully reproducible in CI; the real per-model rows are produced by
-re-running the one command for each model.
+**Results (per prompt × model).** Two runs are recorded: the deterministic `mock`
+provider (fully reproducible in CI, no GPU) and a real open-weight **Qwen**-family
+model (`qwen3.5:9b`, the local tag; provider/quantisation/hardware in
+`models/config.yaml`). The DeepSeek and gpt-oss families are produced by the same
+one command (`python eval/evaluate.py --model deepseek-r1-distill-qwen-14b
+--provider ollama`, and `... --model gpt-oss-20b`) once those tags are pulled.
 
 | Prompt | Model | Schema valid (1st / after repair) | Task metric | p50 / p95 latency | Avg tok in/out |
 |--------|-------|-----------------------------------|-------------|-------------------|----------------|
@@ -121,9 +124,10 @@ re-running the one command for each model.
 | dispute_classifier | mock | 1.00 / 1.00 | category acc 1.00, macro-F1 1.00 | 0.000 / 0.001 s | 1060 / 47 |
 | dispute_validator | mock | 1.00 / 1.00 | action acc 1.00 | 0.000 / 0.000 s | 1060 / 31 |
 | dispute_summariser | mock | 0.67 / 0.67 | rubric 0.55 | 0.000 / 0.000 s | 688 / 50 |
-| dispute_classifier | qwen3-14b | _(run to fill)_ | | | |
-| dispute_classifier | deepseek-r1-distill-qwen-14b | _(run to fill)_ | | | |
-| dispute_classifier | gpt-oss-20b | _(run to fill)_ | | | |
+| dispute_extractor | qwen3.5:9b | 1.00 / 1.00 | field-exact 1.00 | 39.3 / 83.3 s | 1670 / 106 |
+| dispute_classifier | qwen3.5:9b | 1.00 / 1.00 | category acc 1.00, macro-F1 1.00 | 30.7 / 51.3 s | 1158 / 76 |
+| dispute_validator | qwen3.5:9b | 1.00 / 1.00 | action acc 1.00 | 22.9 / 44.7 s | 1159 / 33 |
+| dispute_summariser | qwen3.5:9b | 1.00 / 1.00 | rubric 0.88 | 47.6 / 67.1 s | 1108 / 144 |
 
 Metrics are task-appropriate: **extraction** = per-field exact/F1;
 **classification** = accuracy + macro-F1; **validation** = action accuracy +

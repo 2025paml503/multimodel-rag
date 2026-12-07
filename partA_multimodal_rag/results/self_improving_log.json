@@ -1,0 +1,31 @@
+{
+  "final_prompt": "You are a payments analyst. Answer the question using ONLY the numbered context blocks, cite every claim as [n], and reply NO_EVIDENCE if the answer is not present. Be concise and cite the single most relevant block. Be concise and cite the single most relevant block. Be concise and cite the single most relevant block.",
+  "dev_token_f1": 0.0,
+  "test_token_f1": 0.0,
+  "history": [
+    {
+      "iteration": 0,
+      "prompt": "You are a payments analyst. Answer the question using ONLY the numbered context blocks, cite every claim as [n], and reply NO_EVIDENCE if the answer is not present.",
+      "dev_token_f1": 0.0,
+      "change": "seed instruction"
+    },
+    {
+      "iteration": 1,
+      "prompt": "You are a payments analyst. Answer the question using ONLY the numbered context blocks, cite every claim as [n], and reply NO_EVIDENCE if the answer is not present. Be concise and cite the single most relevant block.",
+      "dev_token_f1": 0.0,
+      "change": "tightened conciseness + single-citation rule (mock) [accepted]"
+    },
+    {
+      "iteration": 2,
+      "prompt": "You are a payments analyst. Answer the question using ONLY the numbered context blocks, cite every claim as [n], and reply NO_EVIDENCE if the answer is not present. Be concise and cite the single most relevant block. Be concise and cite the single most relevant block.",
+      "dev_token_f1": 0.0,
+      "change": "tightened conciseness + single-citation rule (mock) [accepted]"
+    },
+    {
+      "iteration": 3,
+      "prompt": "You are a payments analyst. Answer the question using ONLY the numbered context blocks, cite every claim as [n], and reply NO_EVIDENCE if the answer is not present. Be concise and cite the single most relevant block. Be concise and cite the single most relevant block. Be concise and cite the single most relevant block.",
+      "dev_token_f1": 0.0,
+      "change": "tightened conciseness + single-citation rule (mock) [accepted]"
+    }
+  ]
+}

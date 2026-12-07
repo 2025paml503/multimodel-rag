@@ -48,8 +48,9 @@ def evaluate_case(case: dict, provider_name: str, k: int, mode: str, variant: st
     topic_filter = topic if topic != "other" else None
 
     retrieved = _retrieval_list(question, k, mode, multimodal, topic_filter, "text")
-    result = rag.answer(question, variant=variant, top_k=k, mode=mode, provider=provider_name,
-                        multimodal=multimodal, use_cache=False)
+    result = rag.answer(question, session_id=f"eval-{case.get('id', 'case')}",
+                        variant=variant, top_k=k, mode=mode, provider=provider_name,
+                        multimodal=multimodal, use_cache=False, use_memory=False)
     context = "\n".join(c["content"] for c in retrieved)
     if judge is None:
         judge = get_provider(provider_name)
@@ -154,7 +155,8 @@ def automatic_approach(provider, count: int, k: int, mode: str) -> dict:
     rows = []
     for item in generate_synthetic_questions(count, provider):
         retrieved = retriever.retrieve_multimodal(item["question"], k=k, mode=mode)
-        result = rag.answer(item["question"], top_k=k, mode=mode, provider=provider.name, use_cache=False)
+        result = rag.answer(item["question"], top_k=k, mode=mode, provider=provider.name,
+                            use_cache=False, use_memory=False)
         context = "\n".join(c["content"] for c in retrieved)
         faith = metrics.judge_faithfulness(provider, item["question"], result["answer"], context)
         rows.append({

@@ -1,11 +1,192 @@
 {
-  "count": 0,
+  "count": 20,
   "summary": {
-    "count": 0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "faithfulness": null,
+    "count": 20,
+    "recall_at_k": 0.15,
+    "mrr": 0.15,
+    "faithfulness": 1.0,
     "refusal_rate": 0.0
   },
-  "rows": []
+  "rows": [
+    {
+      "id": "synth_0",
+      "question": "What does the document say about 2010.06479v1?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_1",
+      "question": "What does the document say about A-Snapshot?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_2",
+      "question": "What does the document say about frbservices_operating_circular_4_fedach?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_3",
+      "question": "What does the document say about 2011.14024v1?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_4",
+      "question": "What does the document say about dpdpiea?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_5",
+      "question": "What does the document say about Slide 6?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_6",
+      "question": "What does the document say about Annex 8. Digital Social Safety Net: The?",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_7",
+      "question": "What does the document say about dpdpiea?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_8",
+      "question": "What does the document say about 5. Private Mobile Money in Sub-Saharan Africa?",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_9",
+      "question": "What does the document say about 1.0?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_10",
+      "question": "What does the document say about IDU1a9cf73b51fcad1425a1a0dd1cc8f2f3331ce?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_11",
+      "question": "What does the document say about frbservices_operating_circular_8_fednow?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_12",
+      "question": "What does the document say about discussion-paper-central-counterparty-default-management-auctions?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_13",
+      "question": "What does the document say about 1912.02629v1?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_14",
+      "question": "What does the document say about Glossary?",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_15",
+      "question": "What does the document say about dpdpiea?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_16",
+      "question": "What does the document say about 2010.06479v1?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_17",
+      "question": "What does the document say about dpdpiea?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_18",
+      "question": "What does the document say about 1611.06439v1?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    },
+    {
+      "id": "synth_19",
+      "question": "What does the document say about 7?",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "faithfulness_score": 1,
+      "faithful": false,
+      "refused": false
+    }
+  ]
 }

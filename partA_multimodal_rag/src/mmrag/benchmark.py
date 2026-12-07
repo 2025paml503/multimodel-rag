@@ -47,7 +47,8 @@ def consistency(queries: list[str], provider: str, runs: int, k: int, mode: str,
         item_sets, answers = [], []
         for _ in range(runs):
             result = rag.answer(query, variant=variant, top_k=k, mode=mode,
-                                provider=provider, use_cache=False)
+                                provider=provider, use_cache=False, use_memory=False,
+                                use_guardrails=False)
             item_sets.append({c["chunk_id"] for c in result.get("citations", [])})
             answers.append(result["answer"])
         base = item_sets[0]
@@ -88,7 +89,8 @@ def token_table(queries: list[str], k: int, mode: str) -> dict:
 def latency_table(queries: list[str], provider: str, k: int, mode: str, variant: str) -> dict:
     latencies = []
     for query in queries:
-        result = rag.answer(query, variant=variant, top_k=k, mode=mode, provider=provider, use_cache=False)
+        result = rag.answer(query, variant=variant, top_k=k, mode=mode, provider=provider,
+                            use_cache=False, use_memory=False, use_guardrails=False)
         latencies.append(result["latency_s"])
     return {
         "queries": len(latencies),
